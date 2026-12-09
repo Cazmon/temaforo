@@ -15,8 +15,8 @@
 
     <div class="flex-1 pl-8 flex justify-between items-center"
         style="flex: 1; padding-left: 2rem; display: flex; justify-content: space-between; align-items: center;">
-        <nav id="sd-dynamic-nav" class="flex justify-start items-center gap-10"
-            style="display: flex; justify-content: flex-start; align-items: center; gap: 2.5rem;">
+        <nav id="sd-dynamic-nav" class="flex justify-start items-center gap-7"
+            style="display: flex; justify-content: flex-start; align-items: center; gap: 1.75rem;">
             <a href="/"
                 class="nav-link group relative font-extrabold text-[15px] uppercase text-white tracking-wide transition-all duration-200 hover:text-yellow-300 hover:scale-110"
                 style="position: relative; font-weight: 800; font-size: 15px; text-transform: uppercase; color: white; letter-spacing: 0.025em; transition: all 0.2s; text-shadow: 2px 2px 0 rgba(0,0,0,0.4);">
@@ -58,6 +58,320 @@
 </div>
 
 <script>
+/* «Servidores» de la barra de survivaldub.com para el mapa, el blog y el foro.
+   Copia de app/components/MenuServidores.tsx (repo sdweb-ptero): las modalidades con página en la web,
+   cada una con su icono de píxeles. En el ordenador es un desplegable bajo la barra; en el menú del móvil,
+   la misma caja abierta como acordeón. Va justo antes de «Estadísticas», y la Wiki justo después de «Estadísticas».
+   Si cambian las modalidades de la web, cambiarlas aquí (y en las tres copias: mapa, blog y foro).
+
+   SDServidores.escritorio(contenedorDeEnlaces, { barra: elementoDeLaBarra })
+   SDServidores.movil(contenedorDeEnlacesDelMenuMovil)
+   Se pueden llamar varias veces: si ya está puesto, solo recoloca. */
+(function () {
+    if (window.SDServidores) return;
+
+    var MODALIDADES = [
+        { nombre: "Prisión", href: "https://survivaldub.com/prision",
+          svg: "<svg viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#1b160f\" d=\"M4 0h2v1h-2zM3 1h1v1h-1zM6 1h3v1h-3zM3 2h1v1h-1zM9 2h1v1h-1zM4 3h1v1h-1zM10 3h1v1h-1zM5 4h2v1h-2zM11 4h1v1h-1zM7 5h2v1h-2zM12 5h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM6 8h1v1h-1zM9 8h2v1h-2zM14 8h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM4 10h1v1h-1zM7 10h1v1h-1zM11 10h1v1h-1zM15 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM13 12h2v1h-2zM1 13h1v1h-1zM4 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM1 15h2v1h-2z\"></path><path fill=\"#c48a4a\" d=\"M9 6h1v1h-1zM8 7h1v1h-1zM7 8h1v1h-1zM6 9h1v1h-1zM5 10h1v1h-1zM4 11h1v1h-1zM3 12h1v1h-1zM2 13h1v1h-1z\"></path><path fill=\"#633e1c\" d=\"M9 7h1v1h-1zM8 8h1v1h-1zM7 9h1v1h-1zM6 10h1v1h-1zM5 11h1v1h-1zM4 12h1v1h-1zM3 13h1v1h-1zM1 14h2v1h-2z\"></path><path fill=\"#d8fffb\" d=\"M4 1h2v1h-2zM7 2h2v1h-2zM9 3h1v1h-1zM10 4h1v1h-1zM11 5h1v1h-1zM12 6h1v1h-1zM13 7h1v1h-1zM13 8h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1z\"></path><path fill=\"#5fe0d6\" d=\"M4 2h3v1h-3zM7 3h2v1h-2zM9 4h1v1h-1zM10 5h1v1h-1zM11 6h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM13 9h1v1h-1zM13 10h1v1h-1zM13 11h1v1h-1z\"></path><path fill=\"#2a9d97\" d=\"M5 3h2v1h-2zM7 4h2v1h-2zM9 5h1v1h-1zM10 6h1v1h-1zM11 7h1v1h-1zM11 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1z\"></path></svg>" },
+        { nombre: "Survival", href: "https://survivaldub.com/survival",
+          svg: "<svg viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#1b160f\" d=\"M2 1h12v1h-12zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM14 13h1v1h-1zM2 14h12v1h-12z\"></path><path fill=\"#c48a4a\" d=\"M2 2h12v1h-12zM2 3h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM2 8h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1z\"></path><path fill=\"#9a6330\" d=\"M13 3h1v1h-1zM13 4h1v1h-1zM13 5h1v1h-1zM13 6h1v1h-1zM13 7h1v1h-1zM13 8h1v1h-1zM13 9h1v1h-1zM13 10h1v1h-1zM13 11h1v1h-1zM13 12h1v1h-1zM2 13h12v1h-12z\"></path><path fill=\"#ff7a66\" d=\"M6 6h1v1h-1z\"></path><path fill=\"#e0362b\" d=\"M7 6h1v1h-1zM6 7h1v1h-1z\"></path><path fill=\"#8e1a14\" d=\"M7 7h1v1h-1z\"></path><path fill=\"#56b4f0\" d=\"M10 4h2v1h-2zM10 5h2v1h-2zM10 6h2v1h-2zM9 7h2v1h-2zM9 8h2v1h-2zM8 9h2v1h-2zM7 10h2v1h-2zM6 11h3v1h-3z\"></path><path fill=\"#2c6fc2\" d=\"M11 7h1v1h-1zM11 8h1v1h-1zM10 9h2v1h-2zM9 10h3v1h-3zM9 11h3v1h-3z\"></path><path fill=\"#fbf3dc\" d=\"M3 3h10v1h-10zM3 4h1v1h-1zM12 4h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h10v1h-10z\"></path><path fill=\"#a8e06a\" d=\"M4 4h3v1h-3zM4 5h2v1h-2zM4 6h1v1h-1z\"></path><path fill=\"#5fb43a\" d=\"M7 4h3v1h-3zM6 5h4v1h-4zM5 6h1v1h-1zM8 6h2v1h-2zM4 7h2v1h-2zM8 7h1v1h-1zM4 8h5v1h-5zM5 9h3v1h-3zM6 10h1v1h-1zM5 11h1v1h-1z\"></path><path fill=\"#2f7a2a\" d=\"M4 9h1v1h-1zM4 10h2v1h-2zM4 11h1v1h-1z\"></path></svg>" },
+        { nombre: "SkyBlock", href: "https://survivaldub.com/skyblock",
+          svg: "<svg viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#1b160f\" d=\"M5 0h6v1h-6zM4 1h1v1h-1zM11 1h1v1h-1zM3 2h1v1h-1zM12 2h1v1h-1zM3 3h1v1h-1zM12 3h1v1h-1zM3 4h1v1h-1zM12 4h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM5 6h2v1h-2zM9 6h2v1h-2zM1 7h6v1h-6zM9 7h6v1h-6zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM3 13h1v1h-1zM12 13h1v1h-1zM4 14h2v1h-2zM10 14h2v1h-2zM6 15h4v1h-4z\"></path><path fill=\"#c3c9d4\" d=\"M4 12h1v1h-1zM8 12h1v1h-1zM6 13h1v1h-1z\"></path><path fill=\"#8d95a4\" d=\"M3 12h1v1h-1zM5 12h3v1h-3zM9 12h3v1h-3zM4 13h2v1h-2zM7 13h3v1h-3zM6 14h2v1h-2z\"></path><path fill=\"#646b7a\" d=\"M12 12h1v1h-1zM10 13h2v1h-2zM8 14h2v1h-2z\"></path><path fill=\"#9a6330\" d=\"M8 5h1v1h-1zM8 6h1v1h-1zM8 7h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM1 10h2v1h-2zM4 10h4v1h-4zM9 10h3v1h-3zM13 10h1v1h-1zM3 11h2v1h-2zM6 11h3v1h-3zM10 11h2v1h-2z\"></path><path fill=\"#633e1c\" d=\"M7 5h1v1h-1zM7 6h1v1h-1zM7 7h1v1h-1zM3 10h1v1h-1zM8 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM12 11h2v1h-2z\"></path><path fill=\"#a8e06a\" d=\"M5 1h5v1h-5zM4 2h3v1h-3zM4 3h1v1h-1zM9 3h1v1h-1zM1 8h13v1h-13z\"></path><path fill=\"#5fb43a\" d=\"M10 1h1v1h-1zM7 2h4v1h-4zM5 3h4v1h-4zM10 3h1v1h-1zM4 4h6v1h-6zM5 5h1v1h-1zM10 5h1v1h-1zM14 8h1v1h-1zM1 9h4v1h-4zM6 9h3v1h-3zM10 9h4v1h-4z\"></path><path fill=\"#2f7a2a\" d=\"M11 2h1v1h-1zM11 3h1v1h-1zM10 4h2v1h-2zM6 5h1v1h-1zM9 5h1v1h-1zM14 9h1v1h-1z\"></path></svg>" },
+        { nombre: "ClickDub", href: "https://survivaldub.com/clickdub",
+          svg: "<svg viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#1b160f\" d=\"M1 0h1v1h-1zM0 1h1v1h-1zM2 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM0 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM5 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM0 6h1v1h-1zM7 6h1v1h-1zM0 7h1v1h-1zM8 7h1v1h-1zM0 8h1v1h-1zM9 8h1v1h-1zM0 9h1v1h-1zM10 9h1v1h-1zM0 10h1v1h-1zM7 10h3v1h-3zM0 11h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1zM0 12h1v1h-1zM3 12h2v1h-2zM8 12h1v1h-1zM1 13h2v1h-2zM5 13h1v1h-1zM9 13h1v1h-1zM5 14h1v1h-1zM9 14h1v1h-1zM6 15h3v1h-3z\"></path><path fill=\"#f4f6fa\" d=\"M1 1h1v1h-1zM1 2h2v1h-2zM1 3h3v1h-3zM1 4h4v1h-4zM1 5h5v1h-5zM1 6h6v1h-6zM1 7h6v1h-6zM1 8h7v1h-7zM1 9h6v1h-6zM1 10h3v1h-3zM5 10h1v1h-1zM1 11h2v1h-2zM6 11h1v1h-1zM1 12h1v1h-1zM6 12h1v1h-1zM7 13h1v1h-1zM7 14h1v1h-1z\"></path><path fill=\"#c3c9d4\" d=\"M7 7h1v1h-1zM8 8h1v1h-1zM7 9h3v1h-3zM4 10h1v1h-1zM6 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1z\"></path></svg>" }
+    ];
+
+    var CSS = ".sds{position:relative;display:flex;align-items:center;list-style:none}\nli.sds{display:block}\n.sds .sds-boton{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;gap:4px;margin:0;padding:0;border:0;background:none;font-family:inherit;line-height:inherit;vertical-align:baseline;cursor:pointer;white-space:nowrap}\n.sds .sds-chevron{display:block;flex:none;width:17px;height:17px;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.4));transition:transform .2s}\n.sds.sds-abierto .sds-chevron{transform:rotate(180deg)}\n.sds .sds-boton:focus{outline:none}\n.sds .sds-boton:focus-visible{outline:2px solid #fde047;outline-offset:4px;border-radius:2px}\n.sds .sds-panel{position:absolute;left:50%;top:100%;z-index:130;width:max-content;min-width:190px;margin-top:var(--sds-mt,42px);opacity:0;visibility:hidden;pointer-events:none;text-align:left;transform:translateX(calc(-50% + var(--sds-dx,0px))) translateY(-8px);transition:opacity .2s cubic-bezier(.2,.8,.2,1),transform .2s cubic-bezier(.2,.8,.2,1),visibility .2s cubic-bezier(.2,.8,.2,1)}\n.sds.sds-abierto .sds-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(calc(-50% + var(--sds-dx,0px)))}\n.sds.sds-fijo .sds-panel{position:fixed;margin-top:0;transform:translateY(-8px)}\n.sds.sds-fijo.sds-abierto .sds-panel{transform:none}\n.sds .sds-puente{position:absolute;left:0;right:0;bottom:100%;height:var(--sds-mt,42px)}\n.sds .sds-pico{position:absolute;top:-7px;left:calc(50% - var(--sds-dx,0px));width:14px;height:14px;margin-left:-7px;transform:rotate(45deg);border:0;border-left:1px solid rgba(255,255,255,.15);border-top:1px solid rgba(255,255,255,.15);border-radius:3px;background:#2a21a2}\n.sds-caja{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.15);border-radius:16px;background:linear-gradient(180deg,rgba(44,34,168,.97),rgba(22,26,116,.98));box-shadow:0 22px 50px rgba(5,4,30,.6),inset 0 1px 0 rgba(255,255,255,.1);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}\n.sds-caja .sds-lista{display:flex;flex-direction:column;gap:0;margin:0;padding:8px;list-style:none}\n.sds-caja .sds-lista li{display:block;margin:0;padding:0;border:0;list-style:none}\n.sds-caja .sds-lista a.sds-enlace{display:flex;align-items:center;gap:12px;margin:0;padding:10px 12px;border:0;border-radius:12px;color:#fff;font:inherit;line-height:1.5;text-transform:uppercase;text-decoration:none;text-shadow:2px 2px 0 rgba(0,0,0,.4);white-space:nowrap;transform:none;transition:background-color .15s,color .15s}\n.sds-caja .sds-lista a.sds-enlace::after{display:none}\n.sds-caja .sds-lista a.sds-enlace:hover,.sds-caja .sds-lista a.sds-enlace:focus-visible{background:rgba(255,255,255,.08);color:#fde047;outline:none}\n.sds-caja .sds-lista a.sds-enlace:focus-visible{box-shadow:0 0 0 2px #fde047}\n.sds-caja .sds-icono{display:flex;flex:none;align-items:center;justify-content:center;width:32px}\n.sds-caja .sds-icono svg{display:block;width:20px;height:20px;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.4));transition:transform .2s}\n.sds-caja .sds-lista a.sds-enlace:hover .sds-icono svg{transform:translateY(-2px)}\n.sds-movil{display:block;list-style:none}\n.sds-movil .sds-movil-boton{-webkit-appearance:none;appearance:none;display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;margin:0;border-top:0;border-left:0;border-right:0;border-radius:0;background:none;color:#fff;text-align:left;cursor:pointer;transition:color .15s}\n.sds-movil .sds-movil-boton:hover,.sds-movil.sds-abierto .sds-movil-boton{color:#facc15}\n.sds-movil .sds-movil-boton:focus{outline:none}\n.sds-movil .sds-movil-boton:focus-visible{outline:2px solid #fde047;outline-offset:2px}\n.sds-movil .sds-chevron-movil{display:block;flex:none;width:22px;height:22px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}\n.sds-movil.sds-abierto .sds-chevron-movil{transform:rotate(180deg)}\n.sds-movil .sds-acordeon{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1),opacity .3s cubic-bezier(.2,.8,.2,1)}\n.sds-movil.sds-abierto .sds-acordeon{grid-template-rows:1fr;opacity:1}\n.sds-movil .sds-acordeon-dentro{min-height:0;overflow:hidden}\n.sds-movil .sds-caja{margin-top:4px}\n.sds-movil .sds-caja .sds-lista{padding:6px}\n.sds-movil .sds-caja .sds-lista a.sds-enlace{padding:12px;line-height:1.25;text-shadow:none}\n.sds-movil .sds-caja .sds-lista a.sds-enlace:hover{background:none;color:#facc15}\n.sds-movil .sds-caja .sds-lista a.sds-enlace:active{background:rgba(255,255,255,.1)}\n.sds-movil .sds-caja .sds-icono{width:36px}\n.sds-movil .sds-caja .sds-icono svg{width:24px;height:24px}\n@media (prefers-reduced-motion:reduce){.sds .sds-panel,.sds .sds-chevron,.sds-caja .sds-icono svg,.sds-movil .sds-acordeon,.sds-movil .sds-chevron-movil{transition:none}}";
+
+    var cuenta = 0;
+
+    function chevron(tam, grosor, clase) {
+        return '<svg class="' + clase + '" xmlns="http://www.w3.org/2000/svg" width="' + tam + '" height="' + tam + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + grosor + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>';
+    }
+
+    function ponerCss() {
+        if (document.getElementById('sds-css')) return;
+        var st = document.createElement('style');
+        st.id = 'sds-css';
+        st.textContent = CSS;
+        (document.head || document.documentElement).appendChild(st);
+    }
+
+    function normal(t) {
+        return (t || '').replace(/\s+/g, ' ').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    }
+
+    // El hijo directo del contenedor que lleva el enlace (el propio <a> o su <li>)
+    function hijoDe(cont, el) {
+        while (el && el.parentElement !== cont) el = el.parentElement;
+        return el;
+    }
+
+    function buscar(cont, texto) {
+        var enlaces = cont.querySelectorAll('a');
+        for (var i = 0; i < enlaces.length; i++) {
+            if (enlaces[i].closest('.sds, .sds-movil')) continue;
+            if (normal(enlaces[i].textContent) === texto) {
+                var item = hijoDe(cont, enlaces[i]);
+                if (item) return { a: enlaces[i], item: item };
+            }
+        }
+        return null;
+    }
+
+    function propio(cont, clase) {
+        for (var i = 0; i < cont.children.length; i++) {
+            if (cont.children[i].classList.contains(clase)) return cont.children[i];
+        }
+        return null;
+    }
+
+    // Wiki justo después de «Estadísticas»; «Servidores» justo antes. Solo mueve lo que no está en su sitio.
+    function ordenar(cont, nuestro) {
+        var est = buscar(cont, 'estadisticas');
+        var wiki = buscar(cont, 'wiki');
+        if (est && wiki && est.item.nextElementSibling !== wiki.item) cont.insertBefore(wiki.item, est.item.nextElementSibling);
+        if (!nuestro) return;
+        var antesDe = est ? est.item : (wiki ? wiki.item : null);
+        if (antesDe) {
+            if (antesDe.previousElementSibling !== nuestro) cont.insertBefore(nuestro, antesDe);
+        } else if (nuestro.parentElement !== cont) {
+            cont.appendChild(nuestro);
+        }
+    }
+
+    function listaHtml() {
+        var html = '';
+        MODALIDADES.forEach(function (m) {
+            html += '<li><a class="sds-enlace" href="' + m.href + '"><span class="sds-icono" aria-hidden="true">' + m.svg + '</span><span>' + m.nombre + '</span></a></li>';
+        });
+        return '<div class="sds-caja"><ul class="sds-lista">' + html + '</ul></div>';
+    }
+
+    function conRaton() {
+        return window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    }
+
+    function copiarLetra(desde, hacia, conCaja) {
+        var cs = window.getComputedStyle(desde);
+        hacia.style.fontFamily = cs.fontFamily;
+        hacia.style.fontSize = cs.fontSize;
+        hacia.style.fontWeight = cs.fontWeight;
+        hacia.style.letterSpacing = cs.letterSpacing;
+        if (conCaja) {
+            hacia.style.lineHeight = cs.lineHeight;
+            hacia.style.textTransform = cs.textTransform;
+            hacia.style.paddingTop = cs.paddingTop;
+            hacia.style.paddingRight = cs.paddingRight;
+            hacia.style.paddingBottom = cs.paddingBottom;
+            hacia.style.paddingLeft = cs.paddingLeft;
+            hacia.style.borderBottom = cs.borderBottomWidth + ' ' + cs.borderBottomStyle + ' ' + cs.borderBottomColor;
+            hacia.style.textShadow = cs.textShadow;
+        }
+    }
+
+    // ---------- Ordenador: botón con la misma cara que los enlaces de la barra y el desplegable debajo ----------
+    function escritorio(cont, op) {
+        if (!cont) return null;
+        op = op || {};
+        ponerCss();
+        var hecho = propio(cont, 'sds');
+        if (hecho) { ordenar(cont, hecho); return hecho; }
+
+        var ref = buscar(cont, 'estadisticas') || buscar(cont, 'wiki') || buscar(cont, 'votar');
+        if (!ref) return null;
+
+        var envoltorio = document.createElement(ref.item.tagName === 'LI' ? 'li' : 'div');
+        envoltorio.className = 'sds';
+        var id = 'sds-panel-' + (++cuenta);
+
+        // El botón copia la clase, el estilo y el subrayado del enlace de «Estadísticas»: así se ve igual en cada sitio
+        var boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = (ref.a.className ? ref.a.className + ' ' : '') + 'sds-boton';
+        if (ref.a.getAttribute('style')) boton.setAttribute('style', ref.a.getAttribute('style'));
+        boton.setAttribute('aria-expanded', 'false');
+        boton.setAttribute('aria-controls', id);
+        boton.appendChild(document.createTextNode('Servidores'));
+        boton.insertAdjacentHTML('beforeend', chevron(17, 3, 'sds-chevron'));
+        for (var i = 0; i < ref.a.children.length; i++) boton.appendChild(ref.a.children[i].cloneNode(true));
+
+        var panel = document.createElement('div');
+        panel.className = 'sds-panel';
+        panel.id = id;
+        panel.innerHTML = '<span class="sds-puente" aria-hidden="true"></span><span class="sds-pico" aria-hidden="true"></span>' + listaHtml();
+
+        envoltorio.appendChild(boton);
+        envoltorio.appendChild(panel);
+        ordenar(cont, envoltorio);
+        copiarLetra(ref.a, envoltorio, false);
+
+        var abierto = false, cierre = null;
+
+        // ¿Algún contenedor de la barra recorta lo que sale de él? (el foro en pantallas estrechas pone
+        // los enlaces en una fila que se desplaza de lado). Entonces el desplegable va fijo en la pantalla.
+        function recortado() {
+            var tope = op.barra || cont;
+            for (var el = envoltorio.parentElement; el; el = el.parentElement) {
+                var cs = window.getComputedStyle(el);
+                if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') return true;
+                if (el === tope) break;
+            }
+            return false;
+        }
+
+        function colocar() {
+            var barra = op.barra || cont;
+            var r = envoltorio.getBoundingClientRect();
+            // 13 px por debajo de la barra, como en la web
+            var arriba = Math.round(barra.getBoundingClientRect().bottom + 13);
+            var mt = arriba - Math.round(r.bottom);
+            if (mt < 6) { mt = 6; arriba = Math.round(r.bottom) + 6; }
+            envoltorio.style.setProperty('--sds-mt', mt + 'px');
+            // Que no se salga de la pantalla por los lados
+            var ancho = panel.offsetWidth, centro = r.left + r.width / 2;
+            var izq = centro - ancho / 2, dx = 0, vw = document.documentElement.clientWidth;
+            if (izq < 8) dx = 8 - izq;
+            else if (izq + ancho > vw - 8) dx = vw - 8 - (izq + ancho);
+            dx = Math.round(dx);
+            envoltorio.style.setProperty('--sds-dx', dx + 'px');
+            var fijo = recortado();
+            envoltorio.classList.toggle('sds-fijo', fijo);
+            if (fijo) {
+                var x = Math.round(izq + dx);
+                panel.style.left = x + 'px';
+                panel.style.top = arriba + 'px';
+                // Si algún padre crea su propio marco para lo fijo (transform), se corrige con lo medido
+                var pr = panel.getBoundingClientRect();
+                var desfase = envoltorio.classList.contains('sds-abierto') ? 0 : -8;
+                panel.style.left = Math.round(x + (x - pr.left)) + 'px';
+                panel.style.top = Math.round(arriba + (arriba + desfase - pr.top)) + 'px';
+            } else {
+                panel.style.left = '';
+                panel.style.top = '';
+            }
+        }
+
+        function fuera(e) {
+            if (!envoltorio.contains(e.target)) poner(false);
+        }
+        function tecla(e) {
+            if (e.key === 'Escape') { poner(false); boton.focus(); }
+        }
+        // Fijo en la pantalla, si la fila de enlaces se desplaza, el desplegable se cierra
+        function alDesplazar(e) {
+            if (envoltorio.classList.contains('sds-fijo') && e.target !== panel && !panel.contains(e.target)) poner(false);
+        }
+        function poner(si) {
+            if (si === abierto) return;
+            abierto = si;
+            if (si) colocar();
+            envoltorio.classList.toggle('sds-abierto', si);
+            boton.setAttribute('aria-expanded', si ? 'true' : 'false');
+            if (si) {
+                document.addEventListener('pointerdown', fuera);
+                document.addEventListener('keydown', tecla);
+                document.addEventListener('scroll', alDesplazar, true);
+            } else {
+                document.removeEventListener('pointerdown', fuera);
+                document.removeEventListener('keydown', tecla);
+                document.removeEventListener('scroll', alDesplazar, true);
+            }
+        }
+        function cancelarCierre() {
+            if (cierre) clearTimeout(cierre);
+            cierre = null;
+        }
+
+        envoltorio.addEventListener('mouseenter', function () {
+            if (!conRaton()) return;
+            cancelarCierre();
+            poner(true);
+        });
+        envoltorio.addEventListener('mouseleave', function () {
+            if (!conRaton()) return;
+            cancelarCierre();
+            cierre = setTimeout(function () { poner(false); }, 160);
+        });
+        // Si el foco sale del desplegable con el tabulador, se cierra
+        envoltorio.addEventListener('focusout', function (e) {
+            if (!e.relatedTarget || !envoltorio.contains(e.relatedTarget)) poner(false);
+        });
+        boton.addEventListener('click', function (e) {
+            // Con el ratón ya se abrió al pasar por encima: el clic no lo cierra. Con el teclado o el dedo, abre y cierra.
+            if (e.detail !== 0 && conRaton()) poner(true);
+            else poner(!abierto);
+        });
+        panel.addEventListener('click', function (e) {
+            if (e.target.closest && e.target.closest('a')) poner(false);
+        });
+        var espera = null;
+        window.addEventListener('resize', function alCambiar() {
+            if (!envoltorio.isConnected) { window.removeEventListener('resize', alCambiar); return; }
+            if (abierto) colocar();
+            // La letra de los enlaces puede cambiar con el ancho (el foro la baja en pantallas estrechas)
+            clearTimeout(espera);
+            espera = setTimeout(function () { if (ref.a.isConnected) copiarLetra(ref.a, envoltorio, false); }, 150);
+        });
+        return envoltorio;
+    }
+
+    // ---------- Móvil: fila «Servidores» que abre la caja como acordeón ----------
+    function movil(cont) {
+        if (!cont) return null;
+        ponerCss();
+        var hecho = propio(cont, 'sds-movil');
+        if (hecho) { ordenar(cont, hecho); return hecho; }
+
+        var ref = buscar(cont, 'estadisticas') || buscar(cont, 'wiki') || buscar(cont, 'votar');
+        if (!ref) return null;
+
+        var envoltorio = document.createElement(ref.item.tagName === 'LI' ? 'li' : 'div');
+        envoltorio.className = 'sds-movil';
+        var id = 'sds-acordeon-' + (++cuenta);
+
+        var boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'sds-movil-boton';
+        boton.setAttribute('aria-expanded', 'false');
+        boton.setAttribute('aria-controls', id);
+        boton.innerHTML = '<span>Servidores</span>' + chevron(22, 2.75, 'sds-chevron-movil');
+
+        var acordeon = document.createElement('div');
+        acordeon.className = 'sds-acordeon';
+        acordeon.id = id;
+        acordeon.inert = true;
+        acordeon.innerHTML = '<div class="sds-acordeon-dentro">' + listaHtml() + '</div>';
+
+        envoltorio.appendChild(boton);
+        envoltorio.appendChild(acordeon);
+        ordenar(cont, envoltorio);
+
+        // La fila se ve como las demás del menú: misma letra, márgenes y raya
+        function igualar() {
+            copiarLetra(ref.a, boton, true);
+            copiarLetra(ref.a, envoltorio, false);
+        }
+        igualar();
+        var espera = null;
+        window.addEventListener('resize', function alCambiar() {
+            if (!envoltorio.isConnected) { window.removeEventListener('resize', alCambiar); return; }
+            clearTimeout(espera);
+            espera = setTimeout(igualar, 150);
+        });
+
+        boton.addEventListener('click', function () {
+            var si = !envoltorio.classList.contains('sds-abierto');
+            envoltorio.classList.toggle('sds-abierto', si);
+            boton.setAttribute('aria-expanded', si ? 'true' : 'false');
+            acordeon.inert = !si;
+        });
+        return envoltorio;
+    }
+
+    window.SDServidores = { escritorio: escritorio, movil: movil, ordenar: function (c) { if (c) ordenar(c, null); } };
+})();
+
     (function () {
         let lastHash = "";
 
@@ -166,6 +480,8 @@
                     });
                     tNav.innerHTML = '';
                     tNav.appendChild(frag);
+                    // «Servidores» (desplegable con las modalidades, como en survivaldub.com) delante de «Estadísticas»
+                    if (window.SDServidores) SDServidores.escritorio(tNav, { barra: tNav.closest('.navbar-bg') });
                 }
             }
             if (icons && tS) {

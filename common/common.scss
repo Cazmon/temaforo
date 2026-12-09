@@ -465,6 +465,22 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
     visibility: visible !important;
 }
 
+// «Servidores» de la barra (lo pone SDServidores en header.html). Los enlaces cambian
+// al pasar el ratón con JS; el botón, con CSS: amarillo, un poco más grande y subrayado.
+#sd-dynamic-nav .sds-boton:hover {
+    color: #FDE047 !important;
+    transform: scale(1.1);
+}
+
+#sd-dynamic-nav .sds-abierto .sds-boton {
+    color: #FDE047 !important;
+}
+
+#sd-dynamic-nav .sds-boton:hover > span,
+#sd-dynamic-nav .sds-abierto .sds-boton > span {
+    width: 100% !important;
+}
+
 // Reajuste de margen para sub-contenedores
 .primary,
 .post-list.user-stream,
@@ -586,7 +602,8 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
         display: none;
     }
 
-    .navbar-bg #sd-dynamic-nav a {
+    .navbar-bg #sd-dynamic-nav a,
+    .navbar-bg #sd-dynamic-nav .sds-boton {
         font-size: 13px !important;
         white-space: nowrap;
     }
