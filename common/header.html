@@ -2,7 +2,14 @@
 <div class="hidden lg:flex w-[1240px] p-4 relative bg-gradient-to-b from-purple-800 to-violet-900 navbar-bg rounded-2xl shadow-xl justify-start items-center gap-2.5 mx-auto mt-6 z-50 fixed left-1/2 -translate-x-1/2"
     style="display: flex; width: 1240px; padding: 1rem; position: fixed; left: 50%; transform: translateX(-50%); background: linear-gradient(to bottom, #2c22a8, #161a74); border-radius: 1rem; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); justify-content: flex-start; align-items: center; gap: 0.625rem; margin-top: 1.5rem; z-index: 50;">
 
-    <a href="/" class="relative z-10 group" style="position: relative; z-index: 10;">
+    <!-- Menú del móvil (☰), por debajo de 1280 px como en survivaldub.com. Los id empiezan por «sdm-»
+         y no por «sd-» porque common.scss deja siempre visible todo lo que empieza por «sd-». -->
+    <button type="button" id="sdm-boton" class="sdm-boton" aria-label="Abrir el menú" aria-expanded="false"
+        aria-controls="sdm-menu">
+        <svg width="24" height="24" fill="none" viewBox="0 0 15 15" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.5 3C1.22386 3 1 3.22386 1 3.5C1 3.77614 1.22386 4 1.5 4H13.5C13.7761 4 14 3.77614 14 3.5C14 3.22386 13.7761 3 13.5 3H1.5ZM1 7.5C1 7.22386 1.22386 7 1.5 7H13.5C13.7761 7 14 7.22386 14 7.5C14 7.77614 13.7761 8 13.5 8H1.5C1.22386 8 1 7.77614 1 7.5ZM1 11.5C1 11.2239 1.22386 11 1.5 11H13.5C13.7761 11 14 11.2239 14 11.5C14 11.7761 13.7761 12 13.5 12H1.5C1.22386 12 1 11.7761 1 11.5Z" fill="currentColor"></path></svg>
+    </button>
+
+    <a href="/" class="relative z-10 group sd-logo-enlace" style="position: relative; z-index: 10;">
         <div class="absolute w-16 h-16 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-yellow-400 rounded-full blur-xl opacity-60 group-hover:opacity-80 transition-opacity"
             style="position: absolute; width: 4rem; height: 4rem; left: 50%; top: 50%; transform: translate(-50%, -50%); background-color: #3B82F6; border-radius: 9999px; filter: blur(24px); opacity: 0.6;">
         </div>
@@ -13,7 +20,7 @@
             onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
     </a>
 
-    <div class="flex-1 pl-8 flex justify-between items-center"
+    <div class="flex-1 pl-8 flex justify-between items-center sd-barra-medio"
         style="flex: 1; padding-left: 2rem; display: flex; justify-content: space-between; align-items: center;">
         <nav id="sd-dynamic-nav" class="flex justify-start items-center gap-7"
             style="display: flex; justify-content: flex-start; align-items: center; gap: 1.75rem;">
@@ -27,14 +34,14 @@
             </a>
         </nav>
 
-        <div class="flex justify-start items-center gap-5 text-white"
+        <div class="flex justify-start items-center gap-5 text-white sd-barra-derecha"
             style="display: flex; justify-content: flex-start; align-items: center; gap: 1.25rem; color: white;">
 
             <!-- Contenedor para Iconos de Discourse (User, Chat, Search) -->
             <div id="sd-discourse-panel" class="flex items-center gap-3 mr-2"
                 style="display: flex; align-items: center; gap: 0.75rem; margin-right: 0.5rem;"></div>
 
-            <a href="https://discord.gg/7QqcKdJw7n" target="_blank" rel="noopener noreferrer"
+            <a href="https://discord.gg/7QqcKdJw7n" target="_blank" rel="noopener noreferrer" class="sd-discord-barra"
                 aria-label="Unirse a Discord" title="Discord">
                 <div class="btn-discord flex items-center justify-center w-[41.66px] h-[38px] rounded-xl"
                     style="display: flex; align-items: center; justify-content: center; width: 41.66px; height: 38px; border-radius: 12px; background: #818CF8; box-shadow: 0 2px 0 #4139C1, inset 0 2px 1px rgba(255, 255, 255, 0.4); transition: all 0.3s ease;">
@@ -54,6 +61,12 @@
                 </button>
             </a>
         </div>
+    </div>
+
+    <div id="sdm-menu" class="sdm-menu" inert>
+        <nav id="sdm-enlaces" class="sdm-enlaces" aria-label="Menú"></nav>
+        <a href="https://discord.gg/7QqcKdJw7n" target="_blank" rel="noopener noreferrer"
+            class="sdm-enlace sdm-discord">Discord</a>
     </div>
 </div>
 
@@ -439,6 +452,32 @@
             }, 120000);
         }
 
+        // Menú del ☰: se abre con el botón y se cierra al elegir un enlace, al pulsar fuera,
+        // con Escape o al ensanchar la ventana hasta la barra de ordenador (1280 px)
+        (function () {
+            const boton = document.getElementById('sdm-boton');
+            const menu = document.getElementById('sdm-menu');
+            if (!boton || !menu) return;
+            const abierto = () => menu.classList.contains('abierta');
+            function poner(si) {
+                menu.classList.toggle('abierta', si);
+                menu.inert = !si;
+                boton.setAttribute('aria-expanded', si ? 'true' : 'false');
+                boton.setAttribute('aria-label', si ? 'Cerrar el menú' : 'Abrir el menú');
+            }
+            boton.addEventListener('click', () => poner(!abierto()));
+            menu.addEventListener('click', e => { if (e.target.closest('a')) poner(false); });
+            document.addEventListener('click', e => {
+                if (abierto() && !menu.contains(e.target) && !boton.contains(e.target)) poner(false);
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && abierto()) { poner(false); boton.focus(); }
+            });
+            const pc = window.matchMedia('(min-width: 1280px)');
+            const alCambiar = () => { if (pc.matches && abierto()) poner(false); };
+            if (pc.addEventListener) pc.addEventListener('change', alCambiar); else pc.addListener(alCambiar);
+        })();
+
         function sync() {
             ensureFooterBanner();
             const dLogo = document.querySelector('.logo-big') || document.querySelector('.logo-small') || document.querySelector('#site-logo');
@@ -482,6 +521,22 @@
                     tNav.appendChild(frag);
                     // «Servidores» (desplegable con las modalidades, como en survivaldub.com) delante de «Estadísticas»
                     if (window.SDServidores) SDServidores.escritorio(tNav, { barra: tNav.closest('.navbar-bg') });
+
+                    // Los mismos enlaces en el menú del ☰, sin el estilo de la barra
+                    const mNav = document.getElementById('sdm-enlaces');
+                    if (mNav) {
+                        const mFrag = document.createDocumentFragment();
+                        links.forEach(l => {
+                            const a = l.cloneNode(true);
+                            a.removeAttribute('id');
+                            a.removeAttribute('style');
+                            a.className = 'sdm-enlace';
+                            mFrag.appendChild(a);
+                        });
+                        mNav.innerHTML = '';
+                        mNav.appendChild(mFrag);
+                        if (window.SDServidores) SDServidores.movil(mNav);
+                    }
                 }
             }
             if (icons && tS) {

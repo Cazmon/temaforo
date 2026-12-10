@@ -481,6 +481,12 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
     width: 100% !important;
 }
 
+// Botón ☰ y su menú (header.html): solo por debajo de 1280 px
+#sdm-boton,
+#sdm-menu {
+    display: none;
+}
+
 // Reajuste de margen para sub-contenedores
 .primary,
 .post-list.user-stream,
@@ -563,57 +569,193 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
 }
 
 // =====================================================================
-// Móvil/tablet: el navbar del tema tenía 1240 px fijos y se salía de la
-// pantalla (sin logo visible). Aquí se vuelve responsive: logo + iconos
-// + TIENDA arriba y los enlaces en una fila que se desplaza.
+// Por debajo de 1280 px, la barra del móvil de survivaldub.com: ☰, logo y
+// a la derecha los iconos del foro, Discord y TIENDA. Los enlaces van en el
+// desplegable del ☰ (con «Servidores» como acordeón). Antes la barra medía
+// 1240 px fijos y entre 1101 y 1279 px se salía de la pantalla.
 // =====================================================================
-@media (max-width: 1100px) {
+@media (max-width: 1279.98px) {
     .navbar-bg {
-        width: calc(100% - 24px) !important;
+        width: calc(100% - 32px) !important;
         max-width: none !important;
-        left: 12px !important;
+        left: 16px !important;
         transform: none !important;
-        flex-wrap: wrap !important;
-        padding: 0.6rem 0.75rem !important;
-        margin-top: 12px !important;
-        row-gap: 0.4rem !important;
+        margin-top: 24px !important;
+        padding: 12px !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        border-radius: 16px !important;
         box-sizing: border-box !important;
     }
 
-    .navbar-bg > div {
+    // Los enlaces y el grupo de la derecha pasan a ser hijos directos de la barra
+    .navbar-bg > .sd-barra-medio {
         display: contents !important;
     }
 
-    .navbar-bg .sd-dynamic-logo {
-        height: 34px !important;
-    }
-
     .navbar-bg #sd-dynamic-nav {
-        order: 3;
-        flex: 0 0 100%;
-        overflow-x: auto;
-        gap: 1.1rem !important;
-        padding: 2px 4px 6px;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
+        display: none !important;
     }
 
-    .navbar-bg #sd-dynamic-nav::-webkit-scrollbar {
+    .navbar-bg #sdm-boton {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 4px;
+        border: 0;
+        border-radius: 8px;
+        background: none;
+        color: #fff;
+        cursor: pointer;
+        transition: color 0.15s;
+
+        &:hover,
+        &[aria-expanded="true"] {
+            color: #facc15;
+        }
+
+        &:focus {
+            outline: none;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #fde047;
+            outline-offset: 2px;
+        }
+
+        svg {
+            display: block;
+            width: 24px;
+            height: 24px;
+        }
+    }
+
+    // El logo es lo que se encoge si no cabe todo
+    .navbar-bg .sd-logo-enlace {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    .navbar-bg .sd-dynamic-logo {
+        height: 36px !important;
+        max-width: 100%;
+    }
+
+    .navbar-bg .sd-barra-derecha {
+        flex: none;
+        gap: 8px !important;
+    }
+
+    // Iconos del foro (buscar, chat, avatar) más compactos: la barra mide 62 px, como en la web
+    #sd-discourse-panel {
+        gap: 4px !important;
+        margin-right: 0 !important;
+
+        .header-dropdown-toggle {
+            padding: 0 !important;
+        }
+
+        .header-dropdown-toggle:not(.current-user) > .btn,
+        .header-dropdown-toggle:not(.current-user) > a.icon {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            padding: 0 !important;
+        }
+    }
+
+    #sd-store-header button {
+        width: 115px !important;
+    }
+
+    #sd-store-header button span {
+        font-size: 15px !important;
+    }
+
+    // Desplegable del ☰: el de la web (cristal, blur y la misma animación)
+    .navbar-bg #sdm-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        position: absolute;
+        top: calc(100% - 2px);
+        left: 0;
+        z-index: 60;
+        width: 100%;
+        max-height: calc(100vh - 96px);
+        max-height: calc(100dvh - 96px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        box-sizing: border-box;
+        padding: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        background: linear-gradient(160deg, rgba(44, 34, 168, 0.42), rgba(13, 15, 66, 0.75));
+        -webkit-backdrop-filter: blur(24px);
+        backdrop-filter: blur(24px);
+        box-shadow: 0 8px 32px rgba(5, 4, 30, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-1rem) scale(0.95);
+        transform-origin: top center;
+        transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &.abierta {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+        }
+    }
+
+    #sdm-enlaces {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    #sdm-menu .sdm-enlace {
+        display: block;
+        padding: 8px;
+        color: #fff;
+        font-family: inherit;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 28px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        text-decoration: none;
+        text-shadow: none;
+        transition: color 0.15s;
+
+        &:hover,
+        &:focus-visible {
+            color: #facc15;
+            outline: none;
+        }
+
+        &:focus-visible {
+            box-shadow: 0 0 0 2px #fde047;
+            border-radius: 8px;
+        }
+    }
+
+    // Discord ya está en la barra; en el menú solo sale cuando no cabe arriba
+    #sdm-menu .sdm-discord {
         display: none;
     }
 
-    .navbar-bg #sd-dynamic-nav a,
-    .navbar-bg #sd-dynamic-nav .sds-boton {
-        font-size: 13px !important;
-        white-space: nowrap;
+    // El contenido y la barra lateral empiezan bajo la barra, que ahora es más baja
+    body:not(.admin-interface):not(.admin-body) #main-outlet,
+    .sidebar-wrapper {
+        margin-top: 130px !important;
     }
+}
 
-    .navbar-bg > div > div:last-child {
-        order: 2;
-        margin-left: auto;
-        gap: 0.6rem !important;
-    }
-
+@media (max-width: 479.98px) {
     #sd-store-header button {
         width: 92px !important;
     }
@@ -622,11 +764,36 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
         font-size: 14px !important;
     }
 
+    // Con la sesión iniciada hay más iconos arriba: Discord pasa al menú del ☰
+    .navbar-bg:has(#current-user) .sd-discord-barra {
+        display: none;
+    }
+
+    .navbar-bg:has(#current-user) #sdm-menu .sdm-discord {
+        display: block;
+    }
+}
+
+// Pantallas muy estrechas: si el logo no cabe entero, se quita (como en el móvil del blog)
+@media (max-width: 379.98px) {
+    .navbar-bg:has(#current-user) .sd-logo-enlace {
+        display: none;
+    }
+}
+
+@media (max-width: 349.98px) {
+    .navbar-bg .sd-logo-enlace {
+        display: none;
+    }
+}
+
+// Móvil/tablet: el contenido ocupa el ancho de la pantalla
+@media (max-width: 1100px) {
     body:not(.admin-interface):not(.admin-body) #main-outlet {
         padding: 1rem !important;
-        margin-left: 12px !important;
-        margin-right: 12px !important;
-        max-width: calc(100vw - 24px) !important;
+        margin-left: 16px !important;
+        margin-right: 16px !important;
+        max-width: calc(100vw - 32px) !important;
         box-sizing: border-box !important;
         margin-top: 130px !important;
         overflow-x: auto !important;
@@ -786,5 +953,58 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
 
     .sd-ip-banner {
         padding: 0 16px;
+    }
+}
+
+// Por debajo de 360 px el logo del cartel no deja sitio a la IP y la página se salía de lado
+@media (max-width: 359.98px) {
+    .sd-ip-left {
+        gap: 12px;
+    }
+
+    .sd-ip-logo,
+    .sd-ip-logo img {
+        width: 72px;
+        height: 72px;
+    }
+}
+
+// =====================================================================
+// Pie: las columnas se colocan como en survivaldub.com (Footer.tsx).
+// Por debajo de 1024 px «Sobre nosotros» ocupa toda la fila y debajo van
+// los enlaces y «Apóyanos»; por debajo de 640 px, cada bloque en su fila.
+// Antes iban siempre en una fila y en el móvil la página se salía de lado.
+// =====================================================================
+@media (max-width: 1023.98px) {
+    .sd-pie-fila {
+        flex-wrap: wrap !important;
+        column-gap: 2rem;
+    }
+
+    .sd-pie-sobre {
+        flex: 0 0 100% !important;
+        margin-bottom: 1.5rem !important;
+        padding-right: 0 !important;
+    }
+
+    .sd-pie-enlaces,
+    .sd-pie-apoyo {
+        flex: 1 1 0 !important;
+        min-width: 0;
+    }
+
+    .sd-pie-enlaces {
+        gap: 2rem !important;
+    }
+}
+
+@media (max-width: 639.98px) {
+    .sd-pie-enlaces,
+    .sd-pie-apoyo {
+        flex: 0 0 100% !important;
+    }
+
+    .sd-pie-apoyo {
+        margin-top: 2rem;
     }
 }
