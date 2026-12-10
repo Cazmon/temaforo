@@ -812,6 +812,69 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
 
 }
 
+// El logo de la barra crece un poco al pasar el ratón. Antes lo hacía un onmouseover en
+// header.html, pero la CSP del foro no deja usar eventos escritos en el HTML (daba 2 errores).
+.navbar-bg .sd-logo-enlace:hover .sd-dynamic-logo {
+    transform: scale(1.05);
+}
+
+// =====================================================================
+// Nada del contenido se sale de su caja; si no, en el móvil se mueve hacia los lados
+// =====================================================================
+
+// Las tarjetas de usuario y de grupo vacías y su fondo oscuro viven dentro de #main-outlet
+// y miden más que la caja en el móvil
+#main-outlet > .user-card,
+#main-outlet > .group-card,
+#main-outlet > .card-cloak {
+    max-width: 100%;
+}
+
+@media (max-width: 1100px) {
+    // Lista de temas: los nombres de categoría pueden partirse en dos líneas
+    // y la fecha baja de línea si no cabe al lado de la categoría
+    #main-outlet .topic-list {
+        .category-name,
+        .badge-category__wrapper,
+        .badge-category,
+        .badge-category__name {
+            white-space: normal;
+        }
+
+        .topic-item-stats {
+            flex-wrap: wrap;
+        }
+    }
+
+    // /top: el periodo («Año 10 dic. 2025 – 10 dic. 2026») baja de línea si no cabe
+    #main-outlet .top-lists .period-chooser,
+    #main-outlet .top-lists .period-chooser .select-kit-header {
+        max-width: 100%;
+    }
+
+    // (la flecha del desplegable se queda a su lado)
+    #main-outlet .top-lists .period-chooser .selected-name {
+        white-space: normal;
+        max-width: calc(100% - 32px);
+    }
+
+    // /u: el buscador de usuarios baja de línea si no cabe al lado del periodo
+    #main-outlet .directory-controls {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 479.98px) {
+    // /badges: una sola columna que no pasa del ancho de la caja
+    #main-outlet .badge-group-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #main-outlet .badge-card {
+        max-width: 100%;
+    }
+}
+
 // =====================================================================
 // Cartel de la IP del pie: idéntico al de survivaldub.com (Footer.tsx)
 // =====================================================================
