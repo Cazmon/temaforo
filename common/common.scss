@@ -1284,9 +1284,16 @@ $sd-tinta: #E9EAFB;
         color: #fff !important;
     }
 
-    // Discourse pone una coma entre etiquetas; con las pastillas sobra
-    .discourse-tag::after {
-        content: none !important;
+    // Discourse pone una coma entre etiquetas (span .discourse-tags__tag-separator);
+    // con las pastillas sobra
+    .discourse-tags__tag-separator {
+        display: none !important;
+    }
+
+    .discourse-tags {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 6px;
     }
 }
 
