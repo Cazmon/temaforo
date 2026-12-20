@@ -1880,12 +1880,27 @@ html body .d-header .menu-panel.drop-down {
 // Columna «Recientes» del inicio: Discourse dejaba claros los temas sin leer y pintaba de azul
 // oscuro los leídos. Cazmon lo quiere al revés (20-dic): leídos claros y sin leer oscuros.
 // Sin sesión no hay leídos, así que los visitantes lo siguen viendo todo claro.
-.latest-topic-list-item.visited {
-    background-color: transparent !important;
+// Cada tema va en su tarjeta, como las filas de «Categoría», con el fondo la mitad de
+// opaco que ellas (0.015 frente a 0.03) (Cazmon, 20-dic).
+.latest-topic-list-item {
+    margin-bottom: 10px;
+    border-bottom: 0 !important;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.015) !important;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.05) !important;
+        box-shadow: 0 10px 30px rgba(44, 34, 168, 0.25);
+    }
 }
 
 html:not(.anon) .latest-topic-list-item:not(.visited) {
     background-color: #0D0F42 !important;
+
+    &:hover {
+        background-color: #15175A !important;
+    }
 }
 
 // Buscador: con «EN ESTE TEMA» y un texto largo, el texto se recorta dentro de la caja
