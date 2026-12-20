@@ -1071,3 +1071,133 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
         margin-top: 2rem;
     }
 }
+
+// =====================================================================
+// Arreglos del 20-dic-2026: contraste y maqueta
+// =====================================================================
+
+// Textos legibles sobre el índigo. El esquema "Dracula" ponía grises
+// (#8C8D94, #A3A4AA) y lavanda (#7C6DF5) que casi no se distinguían del fondo
+// azul; ahora los tonos van tirando a blanco y con algo de azul.
+:root {
+    --primary-high: #DADCF5;
+    --primary-high-rgb: 218, 220, 245;
+    --primary-medium: #BFC2EA;
+    --primary-medium-rgb: 191, 194, 234;
+    --primary-low-mid: #9FA3DC;
+    --primary-low-mid-rgb: 159, 163, 220;
+
+    --primary-50: #1E2080;
+    --primary-100: #282A92;
+    --primary-200: #3A3DA3;
+    --primary-300: #5458B8;
+    --primary-400: #7F83CF;
+    --primary-500: #9FA3DC;
+    --primary-600: #BFC2EA;
+    --primary-700: #D0D2F0;
+    --primary-800: #E3E4F8;
+    --primary-900: #F5F6FF;
+
+    --tertiary: #B9AFFF;
+    --tertiary-rgb: 185, 175, 255;
+    --tertiary-hover: #D4CEFF;
+    --tertiary-high: #D4CEFF;
+    --tertiary-low-or-tertiary-high: #D4CEFF;
+    --tertiary-med-or-tertiary: #B9AFFF;
+
+    // Resaltados (temas nuevos, búsquedas): antes verde oliva
+    --highlight-low: #35307A;
+    --highlight-medium: #453D9A;
+    --highlight-high: #FAC50A;
+}
+
+// Enlaces dentro de los mensajes, menciones y la columna «Recientes»
+.cooked a:not(.mention):not(.hashtag-cooked),
+.d-editor-preview a:not(.mention),
+.category-list .featured-topic a.title,
+.latest-topic-list-item a.title {
+    color: #C9C2FF !important;
+}
+
+.cooked a:not(.mention):not(.hashtag-cooked):hover {
+    color: #FDE047 !important;
+}
+
+// Pestaña activa (Categorías / Recientes / Caliente) en amarillo, como en la web
+.navigation-container .nav-pills > li > a.active,
+.nav-pills > li > a.active {
+    color: #FDE047 !important;
+
+    &::after {
+        background: #FDE047 !important;
+    }
+}
+
+// Títulos y datos de la lista de temas
+.topic-list .main-link a.title,
+.category-list .category-name {
+    color: #fff !important;
+}
+
+.topic-list .main-link a.title.visited:not(.badge-notification) {
+    color: #D6D8F2 !important;
+}
+
+.topic-list .num,
+.topic-list .activity,
+.topic-list .activity a,
+.topic-list .views .number,
+.topic-list .posts-map a {
+    color: #DADCF5 !important;
+}
+
+// Fecha y metadatos de cada mensaje
+.topic-meta-data .post-info a,
+.topic-meta-data .relative-date,
+.topic-map,
+.topic-map .number,
+.topic-timeline .start-date,
+.topic-timeline .now-date,
+.timeline-container .topic-timeline .timeline-scrollarea .timeline-replies {
+    color: #C6C9EC !important;
+}
+
+// --- Barra lateral ---
+// Antes tenía 150 px de margen arriba y además estaba desplazada otros 150 px
+// por dentro: empezaba muy abajo y salía una barra de scroll azul a su lado.
+.sidebar-wrapper {
+    top: 115px !important;
+    height: auto !important;
+    max-height: calc(100vh - 135px);
+    overflow-y: auto !important;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.sidebar-container {
+    position: static !important;
+    top: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-right: 0 !important;
+    overflow: visible !important;
+}
+
+// --- Lista de temas en pantallas medianas ---
+// Entre 768 y 1279 px la columna de avatares dejaba el título en 140 px
+// y cada tema ocupaba media pantalla de alto.
+@media (max-width: 1279.98px) {
+    .topic-list {
+        th.posters,
+        td.posters {
+            display: none !important;
+        }
+
+        tr td {
+            padding: 12px 10px !important;
+        }
+    }
+}
