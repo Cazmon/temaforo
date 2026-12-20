@@ -1193,6 +1193,16 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
     overflow: visible !important;
 }
 
+// El pie de la barra (iconos de abajo) es «sticky» con un degradado encima. Sin
+// scroll interno se pegaba al fondo de la pantalla y tapaba los menús: va al final.
+.sidebar-container .sidebar-footer-wrapper {
+    position: static !important;
+
+    .sidebar-footer-container::before {
+        display: none !important;
+    }
+}
+
 // --- Lista de temas en pantallas medianas ---
 // Entre 768 y 1279 px la columna de avatares dejaba el título en 140 px
 // y cada tema ocupaba media pantalla de alto.
