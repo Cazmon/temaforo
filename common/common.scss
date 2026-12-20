@@ -2445,6 +2445,10 @@ html.admin-area {
         box-shadow: none !important;
         padding: 1.5rem 2rem !important;
         margin-bottom: 2rem !important;
+
+        @media (max-width: 767.98px) {
+            padding: 1rem !important;
+        }
     }
 
     // Barra lateral sólida, sin cristal
