@@ -414,6 +414,8 @@
                 .catch(() => { });
         }
         function ensureFooterBanner() {
+            // Año del aviso del pie («Survivaldub Network 2026 no está afiliado…»), como en la web
+            document.querySelectorAll('.sdp-anio').forEach(e => { e.textContent = String(new Date().getFullYear()); });
             const banner = document.getElementById('ip-footer-banner');
             if (!banner || banner.dataset.sdBound) return;
             banner.dataset.sdBound = '1';

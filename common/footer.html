@@ -1,20 +1,10 @@
-<div>
-    <!-- Footer Principal -->
-    <div class="relative z-50 footer-gradient pb-3 pt-4"
-        style="position: relative; z-index: 50; background: linear-gradient(180deg, #0D0F42, #000000); padding-bottom: 0.75rem; padding-top: 1rem;">
-        <!-- Full Width Black Overlay - Sutil -->
-        <div class="absolute inset-0 bg-black/20 backdrop-blur-sm z-0"
-            style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.2); backdrop-filter: blur(4px); z-index: 0;">
-        </div>
-
-        <div class="container mx-auto px-4 w-full max-w-[1240px] relative z-10"
-            style="max-width: 1240px; margin: 0 auto; padding: 0 1rem; position: relative; z-index: 10;">
-
-            <!-- Contenido unificado -->
-            <div class="flex flex-col gap-8 p-4 lg:p-0"
-                style="display: flex; flex-direction: column; gap: 2rem; padding: 1rem 0;">
-
-                <!-- 1. Banner de IP -->
+<!-- Pie igual que el de survivaldub.com (app/components/Footer.tsx). Textos y enlaces copiados de la web
+     el 20-dic-2026 (los mismos que el pie del blog): si se cambian allí, cambiarlos aquí.
+     Discourse no ejecuta <script> en este fichero: el JS del cartel y del año vive en header.html. -->
+<div class="sdp-pie">
+    <div class="sdp-capa"></div>
+    <div class="sdp-caja">
+        <div class="sdp-banner-wrap">
                 <div id="ip-footer-banner" class="sd-ip-banner" role="button" tabindex="0" aria-label="Copiar la IP del servidor">
                     <div class="sd-ip-left">
                         <div class="sd-ip-logo">
@@ -24,7 +14,7 @@
                         </div>
                         <div class="sd-ip-info">
                             <div id="ip-text-val" class="sd-ip-text">mc.survivaldub.com</div>
-                            <div id="count-val" class="sd-ip-subtext"><span id="sd-ip-count">0</span> JUGADORES EN LÍNEA <span class="sd-ip-sep">|</span> HAZ CLIC PARA COPIAR</div>
+                            <div id="count-val" class="sd-ip-subtext"><span id="sd-ip-count">—</span> JUGADORES EN LÍNEA <span class="sd-ip-sep">|</span> HAZ CLIC PARA COPIAR</div>
                         </div>
                     </div>
 
@@ -41,121 +31,49 @@
                         </a>
                     </div>
                 </div>
+        </div>
+
+        <div class="sdp-cols">
+            <div class="sdp-about">
+                <div class="sdp-title">SOBRE NOSOTROS</div>
+                <div class="sdp-text">Servidor de Minecraft activo desde hace 14 años. Vanilla real. Con una comunidad hispana histórica y muy activa. Ofrecemos nuevas actualizaciones constantes e innovación en varias de nuestras modalidades como Survival, SkyBlock, Prisión y Creativo entre otros. Puedes entrar con Minecraft Java, de la 1.8 a la 26.x, o con Bedrock desde el móvil, la consola o Windows, con cuenta premium o no premium. La IP es mc.survivaldub.com y en Bedrock el puerto es 19132. Tienes guías en el blog y en la wiki, novedades en TikTok y soporte, sorteos y eventos en nuestro Discord. ¡Estamos ansiosos por verte en línea!</div>
+                <div class="sdp-disc">
+                    <svg class="sdp-disc-icon" fill="currentColor" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>
+                    <span>Survivaldub Network <span class="sdp-anio">2026</span> no está afiliado de ninguna manera con Minecraft, Mojang AB y/o Microsoft Corporation.</span>
+                </div>
             </div>
 
-            <div class="flex flex-col lg:flex-row justify-between relative z-10 p-4 sd-pie-fila"
-                style="display: flex; flex-direction: row; justify-content: space-between; position: relative; z-index: 10; padding: 1rem;">
-                <div class="flex flex-col gap-[14px] w-full lg:w-auto lg:flex-[1.08] mb-6 lg:mb-0 lg:pr-12 sd-pie-sobre"
-                    style="display: flex; flex-direction: column; gap: 14px; flex: 1.08; margin-bottom: 0; padding-right: 3rem;">
-                    <div class="text-white text-[14px] font-bold tracking-wide"
-                        style="color: white; font-size: 14px; font-weight: 800; letter-spacing: 0.025em; text-transform: uppercase;">
-                        SOBRE NOSOTROS</div>
-                    <div class="text-white/80 text-[12px] font-normal leading-relaxed"
-                        style="color: rgba(255,255,255,0.8); font-size: 12px; font-weight: 400; line-height: 1.625;">
-                        Servidor de Minecraft activo desde hace 14 años. Vanilla real. Con una comunidad hispana
-                        histórica y muy activa. Ofrecemos nuevas actualizaciones constantes e innovación en varias de
-                        nuestras modalidades como Survival, Skyblock, Prision y Creativo entre otros. ¡Estamos ansiosos
-                        por verte en línea!
+            <div class="sdp-right">
+                <div class="sdp-links">
+                    <div class="sdp-linkcol">
+                        <div class="sdp-title">ENLACES</div>
+                        <a href="https://survivaldub.com/prision" class="sdp-link">Prisión</a>
+                        <a href="https://survivaldub.com/survival" class="sdp-link">Survival</a>
+                        <a href="https://survivaldub.com/skyblock" class="sdp-link">SkyBlock</a>
+                        <a href="https://survivaldub.com/clickdub" class="sdp-link">ClickDub</a>
+                        <a href="https://survivaldub.com/como-entrar" class="sdp-link">Cómo entrar</a>
+                        <a href="https://survivaldub.com/rgb" class="sdp-link">Generador RGB</a>
+                    </div>
+                    <div class="sdp-linkcol">
+                        <div class="sdp-title sdp-title-hueco" aria-hidden="true">ENLACES</div>
+                        <a href="https://survivaldub.com/cambios" class="sdp-link">Cambios</a>
+                        <a href="https://monitor.survivaldub.com/" class="sdp-link">Monitor</a>
+                        <a href="https://www.tiktok.com/@survivaldub" class="sdp-link">TikTok</a>
+                        <a href="https://survivaldub.com/teamdub" class="sdp-link">TeamDub</a>
+                        <a href="https://survivaldub.com/terms" class="sdp-link">Términos y Condiciones</a>
+                        <a href="https://survivaldub.com/privacy" class="sdp-link">Política de Privacidad</a>
                     </div>
                 </div>
 
-                <div class="flex flex-col sm:flex-row gap-8 lg:gap-[48px] lg:flex-[1] sd-pie-enlaces"
-                    style="display: flex; flex-direction: row; gap: 3rem; flex: 1;">
-                    <div class="flex flex-col gap-[14px] flex-1"
-                        style="display: flex; flex-direction: column; gap: 14px; flex: 1;">
-                        <div class="text-white text-[14px] font-bold tracking-wide"
-                            style="color: white; font-size: 14px; font-weight: 800; letter-spacing: 0.025em; text-transform: uppercase;">
-                            ENLACES</div>
-                        <a href="https://discord.survivaldub.com"
-                            class="text-white/80 text-[12px] font-normal hover:underline hover:text-white transition-colors whitespace-nowrap"
-                            style="color: rgba(255,255,255,0.8); font-size: 12px; font-weight: 400; text-decoration: none; transition: color 0.2s;">Contacto</a>
-                        <a href="/cambios"
-                            class="text-white/80 text-[12px] font-normal hover:underline hover:text-white transition-colors whitespace-nowrap"
-                            style="color: rgba(255,255,255,0.8); font-size: 12px; font-weight: 400; text-decoration: none; transition: color 0.2s;">Cambios</a>
-                        <a href="https://monitor.survivaldub.com/"
-                            class="text-white/80 text-[12px] font-normal hover:underline hover:text-white transition-colors whitespace-nowrap"
-                            style="color: rgba(255,255,255,0.8); font-size: 12px; font-weight: 400; text-decoration: none; transition: color 0.2s;">Monitor</a>
-                    </div>
-                    <div class="flex flex-col gap-[14px] flex-1"
-                        style="display: flex; flex-direction: column; gap: 14px; flex: 1;">
-                        <div class="text-white text-[14px] font-bold tracking-wide opacity-0"
-                            style="color: white; font-size: 14px; font-weight: 800; letter-spacing: 0.025em; text-transform: uppercase; opacity: 0;">
-                            ENLACES</div>
-                        <a href="https://pegar.survivaldub.com/"
-                            class="text-white/80 text-[12px] font-normal hover:underline hover:text-white transition-colors whitespace-nowrap"
-                            style="color: rgba(255,255,255,0.8); font-size: 12px; font-weight: 400; text-decoration: none; transition: color 0.2s;">Pastebin</a>
-                        <a href="#"
-                            class="text-white/80 text-[12px] font-normal hover:underline hover:text-white transition-colors whitespace-nowrap"
-                            style="color: rgba(255,255,255,0.8); font-size: 12px; font-weight: 400; text-decoration: none; transition: color 0.2s;">Términos
-                            y Condiciones</a>
-                        <a href="#"
-                            class="text-white/80 text-[12px] font-normal hover:underline hover:text-white transition-colors whitespace-nowrap"
-                            style="color: rgba(255,255,255,0.8); font-size: 12px; font-weight: 400; text-decoration: none; transition: color 0.2s;">Política
-                            de Privacidad</a>
-                    </div>
-                </div>
-
-                <div class="flex flex-col gap-[15px] flex-grow w-full justify-start sd-pie-apoyo"
-                    style="display: flex; flex-direction: column; gap: 15px; flex: 1; justify-content: flex-start;">
-                    <div class="text-white text-[14px] font-bold tracking-wide"
-                        style="color: white; font-size: 14px; font-weight: 800; letter-spacing: 0.025em; text-transform: uppercase;">
-                        APÓYANOS</div>
-                    <div class="text-white/80 text-[12px] font-normal"
-                        style="color: rgba(255,255,255,0.8); font-size: 12px; font-weight: 400;">
-                        Visita nuestra tienda, los beneficios obtenidos por las compras son 100% destinados al
-                        mantenimiento.
-                    </div>
-                    <a href="https://tienda.survivaldub.com" id="sd-store-footer">
-                        <button
-                            class="btn-yellow-small group relative flex font-bold flex-col justify-center items-center px-[30px] py-[10px] w-[163px] h-[38px] rounded-[10px] overflow-visible hover:scale-105 transition-transform"
-                            style="display: flex; font-weight: 800; flex-direction: column; justify-content: center; align-items: center; padding: 10px 30px; width: 163px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #FAC50A 0%, #E1B109 100%); border: none; cursor: pointer; transition: transform 0.2s;">
-                            <span class="relative z-10 text-[#47241C]"
-                                style="position: relative; z-index: 10; color: #47241C; font-family: 'Poppins', sans-serif; font-size: 17.33px; line-height: 8px; text-transform: uppercase;">TIENDA</span>
-                        </button>
+                <div class="sdp-support">
+                    <div class="sdp-title">APÓYANOS</div>
+                    <div class="sdp-support-text">Visita nuestra tienda, los beneficios obtenidos por las compras son 100% destinados al mantenimiento.</div>
+                    <a href="https://tienda.survivaldub.com" class="sdp-btn">
+                        <span class="sdp-btn-brillo" aria-hidden="true"></span>
+                        <span class="sdp-btn-dentro"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="sdp-btn-cart" aria-hidden="true"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg><span class="sdp-btn-texto">TIENDA</span></span>
                     </a>
                 </div>
             </div>
         </div>
     </div>
 </div>
-</div>
-
-<script>
-    function syncFooterLinks() {
-        const bh = document.querySelector('.b-header') || document.querySelector('.brand-header');
-        if (!bh) return;
-        const nav = bh.querySelector('nav');
-        const target = document.getElementById('sd-footer-links');
-        const storeBtn = document.getElementById('sd-store-footer');
-
-        if (nav && target) {
-            const links = nav.querySelectorAll('a');
-            if (links.length > 3) {
-                const title = target.querySelector('.text-white.text-\\[14px\\]');
-                target.innerHTML = '';
-                if (title) target.appendChild(title.cloneNode(true));
-                links.forEach(l => {
-                    const nl = l.cloneNode(true);
-                    nl.className = 'text-white/80 text-[12px] font-normal hover:underline hover:text-white transition-colors whitespace-nowrap';
-                    nl.style.cssText = 'color: rgba(255,255,255,0.8); font-size: 12px; font-weight: 400; text-decoration: none; transition: color 0.2s;';
-                    target.appendChild(nl);
-                });
-            }
-        }
-
-        if (bh && storeBtn) {
-            const icons = bh.querySelector('.icons');
-            if (icons) {
-                icons.querySelectorAll('a').forEach(l => {
-                    const h = (l.getAttribute('href') || '').toLowerCase();
-                    if (h.includes('tienda') || h.includes('shop') || h.includes('store')) {
-                        storeBtn.setAttribute('href', l.getAttribute('href'));
-                    }
-                });
-            }
-        }
-    }
-
-    syncFooterLinks();
-    setInterval(syncFooterLinks, 5000);
-</script>

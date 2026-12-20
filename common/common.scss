@@ -939,45 +939,267 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
 }
 
 // =====================================================================
-// Pie: las columnas se colocan como en survivaldub.com (Footer.tsx).
-// Por debajo de 1024 px «Sobre nosotros» ocupa toda la fila y debajo van
-// los enlaces y «Apóyanos»; por debajo de 640 px, cada bloque en su fila.
-// Antes iban siempre en una fila y en el móvil la página se salía de lado.
+// Pie igual que el de survivaldub.com (app/components/Footer.tsx, Tailwind), 20-dic-2026.
+// Las mismas reglas que el pie del blog (clases sdp-*). Medidas sacadas de la web en vivo.
+// Puntos de corte de Tailwind: sm 640, lg 1024.
 // =====================================================================
-@media (max-width: 1023.98px) {
-    .sd-pie-fila {
-        flex-wrap: wrap !important;
-        column-gap: 2rem;
-    }
+.sdp-pie {
+    position: relative;
+    z-index: 50;
+    background: linear-gradient(180deg, #0D0F42, #000000);
+    padding: 16px 0 12px;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
 
-    .sd-pie-sobre {
-        flex: 0 0 100% !important;
-        margin-bottom: 1.5rem !important;
-        padding-right: 0 !important;
-    }
+.sdp-capa {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(4px);
+    z-index: 0;
+}
 
-    .sd-pie-enlaces,
-    .sd-pie-apoyo {
-        flex: 1 1 0 !important;
-        min-width: 0;
-    }
+.sdp-caja {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 16px;
+    position: relative;
+    z-index: 10;
+    box-sizing: border-box;
 
-    .sd-pie-enlaces {
-        gap: 2rem !important;
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
     }
 }
 
-@media (max-width: 639.98px) {
-    .sd-pie-enlaces,
-    .sd-pie-apoyo {
-        flex: 0 0 100% !important;
-    }
+// Por debajo de 1024 px la web deja 16 px alrededor del cartel de la IP
+.sdp-banner-wrap {
+    padding: 16px;
+}
 
-    .sd-pie-apoyo {
-        margin-top: 2rem;
+@media (min-width: 1024px) {
+    .sdp-banner-wrap {
+        padding: 0;
     }
 }
 
+// Las tres zonas: SOBRE NOSOTROS | ENLACES (2 columnas) | APÓYANOS
+.sdp-cols {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 10;
+    padding: 16px;
+}
+
+.sdp-about {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.sdp-right {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+@media (min-width: 640px) {
+    .sdp-right {
+        flex-direction: row;
+    }
+}
+
+@media (min-width: 1024px) {
+    .sdp-cols {
+        flex-direction: row;
+    }
+
+    .sdp-about {
+        width: auto;
+        flex: 1.08 1 0%;
+        margin-bottom: 0;
+        padding-right: 48px;
+    }
+
+    .sdp-right {
+        flex: 1 1 0%;
+        gap: 78px;
+    }
+}
+
+.sdp-title {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.sdp-title-hueco {
+    opacity: 0;
+    user-select: none;
+}
+
+.sdp-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.625;
+}
+
+.sdp-disc {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 9px;
+    font-weight: 400;
+    line-height: 1.625;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.sdp-disc-icon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+.sdp-links {
+    display: flex;
+    gap: 32px;
+    flex-grow: 1;
+}
+
+.sdp-linkcol {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1 1 0%;
+}
+
+.sdp-pie a.sdp-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    white-space: nowrap;
+    text-decoration: none !important;
+    transition: color 0.15s;
+
+    &:hover {
+        color: #fff !important;
+        text-decoration: underline !important;
+    }
+}
+
+.sdp-support {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 15px;
+    flex-grow: 1;
+    width: 100%;
+}
+
+.sdp-support-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+}
+
+// Botón TIENDA con el carrito y el brillo que cruza al pasar el ratón
+.sdp-pie a.sdp-btn {
+    align-self: flex-start;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 150px;
+    height: 38px;
+    padding: 10px 24px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #FAC50A, #E1B109);
+    box-shadow: 0 2px 0 #B33819, inset 0 2px 1px rgba(255, 255, 255, 0.4);
+    color: #47241C !important;
+    text-decoration: none !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+        transform: scale(1.05);
+        box-shadow: 0 2px 0 #B33819, inset 0 2px 1px rgba(255, 255, 255, 0.4),
+            0 0 20px rgba(250, 197, 10, 0.6), 0 0 40px rgba(250, 197, 10, 0.4);
+    }
+
+    &:active {
+        transform: scale(0.95);
+    }
+}
+
+.sdp-btn-brillo {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: translateX(-100%) skewX(12deg);
+    transition: transform 0.7s ease-out;
+}
+
+.sdp-btn:hover .sdp-btn-brillo {
+    transform: translateX(100%) skewX(12deg);
+}
+
+.sdp-btn-dentro {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    text-transform: uppercase;
+    color: #47241C;
+}
+
+.sdp-btn-cart {
+    transition: transform 0.3s;
+    flex-shrink: 0;
+}
+
+.sdp-btn:hover .sdp-btn-cart {
+    transform: scale(1.1);
+}
+
+.sdp-btn-texto {
+    transition: letter-spacing 0.3s;
+}
+
+.sdp-btn:hover .sdp-btn-texto {
+    letter-spacing: 0.05em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sdp-btn-brillo,
+    .sdp-btn-cart,
+    .sdp-btn-texto,
+    .sdp-pie a.sdp-btn {
+        transition: none;
+    }
+}
 // =====================================================================
 // Arreglos del 20-dic-2026: contraste y maqueta
 // =====================================================================
