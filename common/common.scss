@@ -858,7 +858,7 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
     font-size: 20px;
     font-weight: 900;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.025em; // 0,5 px a 20 px y 0,35 px a 14 px, como la web
     color: #fff;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     display: flex;
@@ -925,16 +925,29 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
     }
 }
 
-// Por debajo de 360 px el logo del cartel no deja sitio a la IP y la página se salía de lado
-@media (max-width: 359.98px) {
+// Por debajo de 640 px, como la web: logo en una caja de 64 × 64 (encoge un poco a 320-360 px)
+// y 12 px hasta la IP. Con 127 px la IP se salía del cartel y la página se movía de lado.
+@media (max-width: 639.98px) {
     .sd-ip-left {
         gap: 12px;
+        min-width: 0;
     }
 
-    .sd-ip-logo,
-    .sd-ip-logo img {
-        width: 88px;
-        height: auto;
+    .sd-ip-logo {
+        width: 64px;
+        height: 64px;
+        flex-shrink: 1;
+        min-width: 0;
+
+        img {
+            width: 100%;
+            height: 64px;
+        }
+    }
+
+    .sd-ip-logo-glow {
+        width: 30px;
+        height: 30px;
     }
 }
 
@@ -951,6 +964,8 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
     width: 100%;
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
+    // Como en la web: si la IP no cabe en el cartel a 320 px, que no mueva la página de lado
+    overflow-x: clip;
 }
 
 .sdp-capa {
