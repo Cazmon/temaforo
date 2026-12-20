@@ -477,7 +477,19 @@
             if (pc.addEventListener) pc.addEventListener('change', alCambiar); else pc.addListener(alCambiar);
         })();
 
+        // Barra lateral sin scroll por dentro: si es más alta que la pantalla, su «top» fijo pasa a
+        // ser negativo para que baje con la página y se quede fija cuando se ve su final.
+        function ajustarBarra() {
+            const sw = document.querySelector('.sidebar-wrapper');
+            if (!sw) return;
+            const arriba = Math.min(115, window.innerHeight - sw.offsetHeight - 20) + 'px';
+            const raiz = document.documentElement.style;
+            if (raiz.getPropertyValue('--sd-barra-top') !== arriba) raiz.setProperty('--sd-barra-top', arriba);
+        }
+        window.addEventListener('resize', ajustarBarra);
+
         function sync() {
+            ajustarBarra();
             ensureFooterBanner();
             // Solo el logo grande (el de letras). Al bajar dentro de un tema Discourse lo cambia por el
             // pequeño cuadrado (.logo-small); ese no se copia, o el navbar y el pie se quedaban con el cuadrado.

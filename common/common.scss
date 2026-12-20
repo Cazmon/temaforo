@@ -1166,16 +1166,16 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
 // --- Barra lateral ---
 // Antes tenía 150 px de margen arriba y además estaba desplazada otros 150 px
 // por dentro: empezaba muy abajo y salía una barra de scroll azul a su lado.
+// Desde el 20-dic la barra mide lo que su contenido, sin scroll por dentro
+// (con sesión iniciada salen chat y canales y se cortaba). Si cabe en la
+// pantalla se queda fija a 115 px; si es más alta, baja con la página y se
+// queda fija cuando su final llega abajo. header.html calcula --sd-barra-top.
 .sidebar-wrapper {
-    top: 115px !important;
+    top: var(--sd-barra-top, 115px) !important;
+    align-self: start !important;
     height: auto !important;
-    max-height: calc(100vh - 135px);
-    overflow-y: auto !important;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-        display: none;
-    }
+    max-height: none !important;
+    overflow: visible !important;
 }
 
 .sidebar-container {
@@ -1184,6 +1184,12 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
     height: auto !important;
     min-height: 0 !important;
     margin-right: 0 !important;
+    overflow: visible !important;
+}
+
+.sidebar-container .sidebar-sections {
+    height: auto !important;
+    flex: 0 0 auto !important;
     overflow: visible !important;
 }
 
@@ -1236,7 +1242,7 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
 
 // =====================================================================
 // Página de un tema, con el estilo de survivaldub.com (20-dic-2026)
-// - Título en Poppins 900, 20 px, con sombra negra corta (Cazmon, 20-dic).
+// - Título en Poppins 900, 27 px, con sombra negra corta (Cazmon, 20-dic).
 // - Cada post es un bloque: índigo, borde fino y sombra sólida debajo,
 //   como los botones de la web. Los avatares van cuadrados, como una
 //   cabeza de Minecraft.
@@ -1257,8 +1263,8 @@ $sd-tinta: #E9EAFB;
     h1 a.fancy-title {
         font-family: 'Poppins', sans-serif;
         font-weight: 900 !important;
-        font-size: 20px;
-        line-height: 1.25;
+        font-size: 27px;
+        line-height: 1.2;
         letter-spacing: 0;
         color: #fff !important;
         text-shadow: 0 2px 0 rgba(0, 0, 0, 0.85);
@@ -1550,7 +1556,7 @@ $sd-tinta: #E9EAFB;
         h1,
         h1 .fancy-title,
         h1 a.fancy-title {
-            font-size: 20px;
+            font-size: 27px;
             text-shadow: 0 2px 0 rgba(0, 0, 0, 0.85);
         }
     }
