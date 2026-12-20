@@ -1236,8 +1236,7 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
 
 // =====================================================================
 // Página de un tema, con el estilo de survivaldub.com (20-dic-2026)
-// - Título en Poppins 900 con la sombra de ladrillo de las tarjetas
-//   «Prisión / Survival / SkyBlock» de la web.
+// - Título en Poppins 900, 20 px, con sombra negra corta (Cazmon, 20-dic).
 // - Cada post es un bloque: índigo, borde fino y sombra sólida debajo,
 //   como los botones de la web. Los avatares van cuadrados, como una
 //   cabeza de Minecraft.
@@ -1258,11 +1257,11 @@ $sd-tinta: #E9EAFB;
     h1 a.fancy-title {
         font-family: 'Poppins', sans-serif;
         font-weight: 900 !important;
-        font-size: 40px;
-        line-height: 1.15;
-        letter-spacing: -0.01em;
+        font-size: 20px;
+        line-height: 1.25;
+        letter-spacing: 0;
         color: #fff !important;
-        text-shadow: 0 4px 0 $sd-ladrillo;
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.85);
     }
 
     .topic-category {
@@ -1539,8 +1538,8 @@ $sd-tinta: #E9EAFB;
         h1,
         h1 .fancy-title,
         h1 a.fancy-title {
-            font-size: 26px;
-            text-shadow: 0 3px 0 $sd-ladrillo;
+            font-size: 20px;
+            text-shadow: 0 2px 0 rgba(0, 0, 0, 0.85);
         }
     }
 
