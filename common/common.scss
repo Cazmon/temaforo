@@ -1985,13 +1985,9 @@ html:not(.anon) .latest-topic-list-item:not(.visited) {
         }
     }
 
-    > .about.no-background:not(.collapsed-info)::before {
-        content: "";
-        display: block;
-        height: 240px;
-        background:
-            linear-gradient(180deg, rgba(26, 29, 126, 0.25) 0%, rgba(26, 29, 126, 0) 40%, rgba(26, 29, 126, 0.96) 100%),
-            url($perfil-fondo) center / cover no-repeat;
+    // Discourse deja el hueco del banner aunque el usuario no tenga imagen
+    > .about.no-background .user-profile-image {
+        background-image: url($perfil-fondo) !important;
     }
 
     // Avisos solo para el staff («2 publicaciones eliminadas»…): fichas encima del banner
@@ -2366,8 +2362,7 @@ html:not(.anon) .latest-topic-list-item:not(.visited) {
 }
 
 @media (max-width: 767px) {
-    .user-main > .about .user-profile-image,
-    .user-main > .about.no-background:not(.collapsed-info)::before {
+    .user-main > .about .user-profile-image {
         height: 150px !important;
     }
 
