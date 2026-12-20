@@ -415,7 +415,9 @@
         }
         function ensureFooterBanner() {
             // Año del aviso del pie («Survivaldub Network 2026 no está afiliado…»), como en la web
-            document.querySelectorAll('.sdp-anio').forEach(e => { e.textContent = String(new Date().getFullYear()); });
+            // Solo si cambia: escribir siempre dispara el MutationObserver, que vuelve a llamar aquí, y la página se cuelga
+            const sdAnio = String(new Date().getFullYear());
+            document.querySelectorAll('.sdp-anio').forEach(e => { if (e.textContent !== sdAnio) e.textContent = sdAnio; });
             const banner = document.getElementById('ip-footer-banner');
             if (!banner || banner.dataset.sdBound) return;
             banner.dataset.sdBound = '1';
