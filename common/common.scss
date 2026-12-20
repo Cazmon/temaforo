@@ -913,10 +913,11 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
     gap: 20px;
 }
 
+// Logo de letras, del mismo tamaño que en el pie de survivaldub.com (127 × 41)
 .sd-ip-logo {
     position: relative;
     width: 127px;
-    height: 127px;
+    height: auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -926,7 +927,7 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
         position: relative;
         z-index: 20;
         width: 127px;
-        height: 127px;
+        height: auto;
         object-fit: contain;
     }
 }
@@ -1027,8 +1028,8 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
 
     .sd-ip-logo,
     .sd-ip-logo img {
-        width: 72px;
-        height: 72px;
+        width: 88px;
+        height: auto;
     }
 }
 
@@ -1230,5 +1231,335 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
     }
     .column:not(.categories) {
         flex: 0.84 1 0 !important;
+    }
+}
+
+// =====================================================================
+// Página de un tema, con el estilo de survivaldub.com (20-dic-2026)
+// - Título en Poppins 900 con la sombra de ladrillo de las tarjetas
+//   «Prisión / Survival / SkyBlock» de la web.
+// - Cada post es un bloque: índigo, borde fino y sombra sólida debajo,
+//   como los botones de la web. Los avatares van cuadrados, como una
+//   cabeza de Minecraft.
+// - Títulos dentro del post en el verde de «Así te conectas».
+// =====================================================================
+$sd-ladrillo: #B33819;
+$sd-oro: #FAC50A;
+$sd-verde: #42FF50;
+$sd-lavanda: #BFC2EA;
+$sd-tinta: #E9EAFB;
+
+// --- Cabecera del tema ---
+#topic-title {
+    margin-bottom: 22px;
+
+    h1,
+    h1 .fancy-title,
+    h1 a.fancy-title {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 900 !important;
+        font-size: 40px;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        color: #fff !important;
+        text-shadow: 0 4px 0 $sd-ladrillo;
+    }
+
+    .topic-category {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .badge-category__wrapper,
+    .discourse-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 12px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 13px;
+        font-weight: 600;
+        color: #fff !important;
+    }
+}
+
+// --- Cada post, un bloque ---
+.topic-post {
+    margin-bottom: 18px !important;
+
+    article.boxed {
+        background: linear-gradient(160deg, rgba(44, 34, 168, 0.45), rgba(22, 26, 116, 0.55)) !important;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 18px;
+        box-shadow: 0 6px 0 rgba(5, 4, 30, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        padding: 18px 20px 8px 16px;
+    }
+
+    // El primer post (el que abre el tema) lleva el borde de arriba en oro
+    &#post_1 article.boxed,
+    &.topic-owner:first-child article.boxed {
+        border-top: 3px solid $sd-oro;
+    }
+
+    &.selected article.boxed {
+        border-color: rgba(250, 197, 10, 0.6);
+    }
+
+    // Discourse pinta de otro color el fondo de los posts del staff; el bloque ya basta
+    &.moderator .topic-body,
+    &.staff .topic-body,
+    &.admin .topic-body {
+        background: transparent !important;
+    }
+
+    .row {
+        align-items: flex-start;
+    }
+
+    // Avatar cuadrado con marco, como una cabeza de Minecraft
+    .topic-avatar {
+        padding-top: 2px !important;
+
+        img.avatar {
+            border-radius: 10px !important;
+            box-shadow: 0 0 0 3px #2C22A8, 0 6px 0 2px rgba(5, 4, 30, 0.7);
+            image-rendering: auto;
+        }
+    }
+
+    .topic-body {
+        padding-left: 16px !important;
+    }
+
+    .topic-meta-data {
+        align-items: center;
+
+        .names {
+            .first a,
+            .full-name a,
+            .username a {
+                color: #fff !important;
+                font-weight: 800 !important;
+                font-size: 15px;
+            }
+
+            .second a,
+            .user-title {
+                color: $sd-lavanda !important;
+                font-weight: 500;
+            }
+
+            .d-icon {
+                color: $sd-oro;
+            }
+        }
+
+        .post-info a,
+        .post-date,
+        .relative-date {
+            color: $sd-lavanda !important;
+            font-size: 13px;
+        }
+    }
+}
+
+// --- Texto del post ---
+.topic-post .cooked {
+    color: $sd-tinta;
+    font-size: 15.5px;
+    line-height: 1.7;
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 800;
+        color: $sd-verde;
+        line-height: 1.25;
+        margin: 1.4em 0 0.5em;
+        text-shadow: 0 2px 0 rgba(5, 4, 30, 0.55);
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    h3,
+    h4 {
+        font-size: 18px;
+    }
+
+    strong,
+    b {
+        color: #fff;
+        font-weight: 700;
+    }
+
+    img:not(.emoji):not(.avatar) {
+        border-radius: 12px;
+    }
+
+    blockquote,
+    aside.quote .blockquote,
+    aside.quote blockquote {
+        background: rgba(13, 15, 66, 0.55) !important;
+        border-left: 4px solid $sd-oro !important;
+        border-radius: 0 12px 12px 0;
+        padding: 12px 16px;
+        color: $sd-tinta;
+    }
+
+    aside.quote .title {
+        background: rgba(13, 15, 66, 0.75) !important;
+        border-left: 4px solid $sd-oro !important;
+        border-radius: 0 12px 0 0;
+        color: $sd-lavanda;
+    }
+
+    code {
+        background: rgba(5, 4, 30, 0.5);
+        color: #fff;
+        border-radius: 6px;
+        padding: 2px 6px;
+    }
+
+    pre code {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    hr {
+        border-top: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    ul li::marker,
+    ol li::marker {
+        color: $sd-oro;
+        font-weight: 800;
+    }
+
+    .onebox,
+    aside.onebox {
+        background: rgba(13, 15, 66, 0.55) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 12px;
+    }
+}
+
+// --- Botones de cada post (me gusta, enlace, responder) ---
+.topic-post .post-controls {
+    .btn {
+        color: $sd-lavanda !important;
+        text-transform: none !important;
+        letter-spacing: 0;
+
+        .d-icon {
+            color: inherit !important;
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: #FDE047 !important;
+            background: rgba(255, 255, 255, 0.07) !important;
+        }
+
+        &.reply,
+        &.create {
+            color: #fff !important;
+            font-weight: 700 !important;
+        }
+    }
+
+    .double-button .btn.my-likes .d-icon,
+    .btn.has-like .d-icon,
+    .toggle-like.has-like .d-icon {
+        color: #FF5C8A !important;
+    }
+}
+
+// --- Vistas y participantes (bajo el primer post) ---
+.topic-map {
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-bottom: none !important;
+    background: transparent !important;
+    margin-top: 6px;
+    padding-top: 10px;
+
+    .btn,
+    .number,
+    h4 {
+        color: $sd-lavanda !important;
+    }
+}
+
+// Avisos pequeños entre posts («cerró el tema», «fijó el tema», saltos de tiempo)
+.small-action,
+.time-gap {
+    .small-action-desc,
+    .topic-avatar .d-icon {
+        color: $sd-lavanda !important;
+    }
+}
+
+.small-action .small-action-desc {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 9999px;
+    padding: 6px 14px;
+}
+
+// --- Línea de tiempo de la derecha ---
+.timeline-container .topic-timeline {
+    .timeline-scrollarea {
+        border-left-color: rgba(255, 255, 255, 0.15) !important;
+    }
+
+    .timeline-handle {
+        background-color: $sd-oro !important;
+        box-shadow: 0 0 10px rgba(250, 197, 10, 0.5);
+    }
+
+    .timeline-scroller-content,
+    .timeline-replies {
+        color: #fff !important;
+        font-weight: 700;
+    }
+}
+
+// --- Móvil ---
+@media (max-width: 767.98px) {
+    #topic-title {
+        h1,
+        h1 .fancy-title,
+        h1 a.fancy-title {
+            font-size: 26px;
+            text-shadow: 0 3px 0 $sd-ladrillo;
+        }
+    }
+
+    .topic-post article.boxed {
+        padding: 14px 12px 6px 10px;
+        border-radius: 14px;
+    }
+
+    .topic-post .topic-body {
+        padding-left: 10px !important;
+    }
+
+    .topic-post .cooked {
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .topic-post .post-controls .btn {
+        transition: none !important;
     }
 }

@@ -13,7 +13,7 @@
         <div class="absolute w-16 h-16 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-yellow-400 rounded-full blur-xl opacity-60 group-hover:opacity-80 transition-opacity"
             style="position: absolute; width: 4rem; height: 4rem; left: 50%; top: 50%; transform: translate(-50%, -50%); background-color: #3B82F6; border-radius: 9999px; filter: blur(24px); opacity: 0.6;">
         </div>
-        <img src="https://foro.survivaldub.com/uploads/default/original/1X/8f7a85436842199f12c0dfaf14157c147561ebb0.png"
+        <img src="https://foro.survivaldub.com/uploads/default/original/1X/d35f26c9ff336118c7e99d36425b47e8bf4af9c4.webp"
             alt="Logo del Servidor"
             class="sd-dynamic-logo relative h-[48px] w-auto object-contain group-hover:scale-105 transition-transform brightness-[1.18]"
             style="position: relative; height: 48px; width: auto; object-fit: contain; filter: brightness(1.18); transition: transform 0.2s;" />
@@ -479,7 +479,9 @@
 
         function sync() {
             ensureFooterBanner();
-            const dLogo = document.querySelector('.logo-big') || document.querySelector('.logo-small') || document.querySelector('#site-logo');
+            // Solo el logo grande (el de letras). Al bajar dentro de un tema Discourse lo cambia por el
+            // pequeño cuadrado (.logo-small); ese no se copia, o el navbar y el pie se quedaban con el cuadrado.
+            const dLogo = document.querySelector('img#site-logo.logo-big') || document.querySelector('img#site-logo.logo-mobile');
             if (dLogo && dLogo.src) {
                 // Discourse tiene como hostname "localhost" y su logo sale como https://localhost/uploads/...
                 // (roto). Nos quedamos solo con la ruta para que se resuelva contra el dominio real.
