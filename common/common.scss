@@ -1852,8 +1852,11 @@ html body .d-header .menu-panel.slide-in {
 html body .d-header .menu-panel.drop-down {
     position: fixed !important;
     top: var(--sd-menu-top, 112px) !important;
-    right: var(--sd-menu-right, 24px) !important;
+    // Si header.html aún no ha calculado la posición (p. ej. la página tiene el CSS nuevo pero el
+    // JS viejo), se pega al borde derecho de la barra de 1240 px en vez de salirse de ella
+    right: var(--sd-menu-right, max(12px, calc((100vw - 1240px) / 2))) !important;
     left: auto !important;
+    max-width: calc(100vw - 24px) !important;
     max-height: calc(100vh - var(--sd-menu-top, 112px) - 16px) !important;
     max-height: calc(100dvh - var(--sd-menu-top, 112px) - 16px) !important;
 }
@@ -1883,4 +1886,34 @@ html body .d-header .menu-panel.drop-down {
 
 html:not(.anon) .latest-topic-list-item:not(.visited) {
     background-color: #0D0F42 !important;
+}
+
+// Buscador: con «EN ESTE TEMA» y un texto largo, el texto se recorta dentro de la caja
+// y la ✕ y el botón de búsqueda avanzada siempre se ven (Cazmon, 20-dic)
+.search-menu .search-input {
+    min-width: 0;
+    max-width: 100%;
+
+    > .btn {
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: 45%;
+        overflow: hidden;
+
+        .d-button-label {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
+    .search-term__input {
+        flex: 1 1 auto;
+        min-width: 0 !important;
+        width: auto !important;
+    }
+
+    .searching {
+        flex: none;
+    }
 }

@@ -538,8 +538,9 @@
         }
 
         function sync() {
-            ajustarBarra();
+            // Después de mover los iconos: el avatar ensancha la barra y cambia dónde se abren los menús
             moverIconos();
+            ajustarBarra();
             ensureFooterBanner();
             // Solo el logo grande (el de letras). Al bajar dentro de un tema Discourse lo cambia por el
             // pequeño cuadrado (.logo-small); ese no se copia, o el navbar y el pie se quedaban con el cuadrado.
