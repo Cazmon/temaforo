@@ -1201,3 +1201,23 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
         }
     }
 }
+
+// Fechas «frías» (temas viejos): Discourse las pinta con --secondary-high (#6A6C76)
+// y al 40 % de opacidad; en el móvil no se leían.
+:root {
+    --secondary-high: #9FA3DC;
+    --secondary-high-rgb: 159, 163, 220;
+    --secondary-medium: #BFC2EA;
+    --secondary-medium-rgb: 191, 194, 234;
+    --secondary-very-high: #3A3DA3;
+}
+
+.coldmap-high,
+.coldmap-med,
+.coldmap-low,
+.age.coldmap-high,
+.age.coldmap-med,
+.age.coldmap-low {
+    color: #BFC2EA !important;
+    opacity: 1 !important;
+}
