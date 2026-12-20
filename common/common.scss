@@ -1590,3 +1590,225 @@ $sd-tinta: #E9EAFB;
         transition: none !important;
     }
 }
+
+
+// --- Barra de arriba con la sesión iniciada (20-dic-2026) ---
+// El avatar se encogía a unos 14 px: la imagen al 100 % no le daba ancho mínimo y el
+// flex lo aplastaba. Además el aro tenía overflow hidden y cortaba el número de avisos.
+// Ahora mide 38 px, como el botón de Discord, con las mismas esquinas.
+#sd-discourse-panel {
+    flex: none;
+
+    .header-dropdown-toggle {
+        flex: none;
+    }
+
+    .header-dropdown-toggle.current-user > .icon {
+        position: relative;
+        flex: none;
+        width: 38px !important;
+        min-width: 38px;
+        height: 38px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 12px;
+        overflow: visible !important;
+
+        img.avatar {
+            flex: none;
+            width: 38px !important;
+            height: 38px !important;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28), 0 2px 0 #0D0F42;
+        }
+
+        .badge-notification {
+            position: absolute;
+            top: -7px;
+            right: -8px;
+            left: auto;
+            bottom: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 9999px;
+            background: $sd-oro !important;
+            color: #47241C !important;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11.5px;
+            font-weight: 800;
+            line-height: 20px;
+            box-shadow: 0 0 0 2px #1F1A8E;
+        }
+
+        // Mensajes privados y avisos importantes: verde, abajo, para que no tape al otro
+        .badge-notification.unread-high-priority-notifications {
+            top: auto;
+            bottom: -7px;
+            background: $sd-verde !important;
+            color: #0D0F42 !important;
+        }
+    }
+}
+
+// Sin el chat, quitando aire entre los enlaces cabe la Tienda dentro de la barra.
+// Si aun así no cupiera, la barra crece un poco en vez de dejar la Tienda fuera.
+@media (min-width: 1280px) {
+    .navbar-bg:has(#current-user) {
+        width: max-content !important;
+        min-width: 1240px;
+        max-width: calc(100vw - 24px);
+
+        #sd-dynamic-nav {
+            gap: 1.25rem !important;
+        }
+
+        .sd-barra-medio {
+            gap: 1.5rem;
+            padding-left: 1.5rem !important;
+        }
+
+        .sd-barra-derecha {
+            gap: 0.875rem !important;
+        }
+    }
+}
+
+// --- Chat flotante, abajo a la derecha (20-dic-2026) ---
+// Es el icono de chat de Discourse movido por header.html: abre el chat igual que antes.
+#sdc-chat {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 400;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    .chat-header-icon {
+        display: block !important;
+        margin: 0;
+        list-style: none;
+    }
+
+    .chat-header-icon > .icon {
+        position: relative;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 60px !important;
+        height: 60px !important;
+        padding: 0 !important;
+        border: 1px solid rgba(255, 255, 255, 0.18) !important;
+        border-radius: 9999px;
+        background: linear-gradient(180deg, #5A4CF2, #2C22A8) !important;
+        box-shadow: 0 4px 0 #161A74, 0 12px 28px rgba(5, 4, 30, 0.55), inset 0 2px 1px rgba(255, 255, 255, 0.25) !important;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+        // El icono de Discourse se cambia por dos bocadillos
+        > .d-icon {
+            display: none !important;
+        }
+
+        &::before {
+            content: "";
+            width: 32px;
+            height: 32px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 9.5V7a4 4 0 0 1 4-4h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-.5v3.6L22 19' fill='none' stroke='white' stroke-opacity='.6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M6 10h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-7l-5.2 3.9a.8.8 0 0 1-1.3-.6V26H6a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z' fill='white'/%3E%3Ccircle cx='8' cy='18' r='1.7' fill='%233B30C9'/%3E%3Ccircle cx='13' cy='18' r='1.7' fill='%233B30C9'/%3E%3Ccircle cx='18' cy='18' r='1.7' fill='%233B30C9'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #161A74, 0 16px 32px rgba(5, 4, 30, 0.6), inset 0 2px 1px rgba(255, 255, 255, 0.25) !important;
+        }
+
+        &:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #161A74, 0 6px 16px rgba(5, 4, 30, 0.5), inset 0 2px 1px rgba(255, 255, 255, 0.25) !important;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #FDE047;
+            outline-offset: 3px;
+        }
+
+        // Mensajes sin leer: el número en oro, como en el avatar
+        .chat-channel-unread-indicator {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            left: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            min-width: 16px;
+            height: 16px;
+            padding: 0;
+            border: 0;
+            border-radius: 9999px;
+            background: $sd-oro !important;
+            box-shadow: 0 0 0 3px #0D0F42;
+        }
+
+        .chat-channel-unread-indicator.-urgent,
+        .chat-channel-unread-indicator:has(.chat-channel-unread-indicator__number) {
+            min-width: 24px;
+            height: 24px;
+            padding: 0 6px;
+        }
+
+        .chat-channel-unread-indicator__number {
+            color: #47241C !important;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1;
+        }
+    }
+}
+
+// No se ve si ya estás en el chat o escribiendo una respuesta
+body.has-full-page-chat #sdc-chat,
+body:has(.chat-drawer) #sdc-chat,
+body:has(#reply-control.open) #sdc-chat,
+body:has(#reply-control.draft) #sdc-chat {
+    display: none;
+}
+
+// En pantallas estrechas sale abajo la barra de progreso del tema: el botón va encima
+body:has(#topic-progress-wrapper:not(.docked)) #sdc-chat {
+    bottom: 84px;
+}
+
+@media (max-width: 767.98px) {
+    #sdc-chat {
+        right: 16px;
+        bottom: 16px;
+
+        .chat-header-icon > .icon {
+            width: 54px !important;
+            height: 54px !important;
+
+            &::before {
+                width: 28px;
+                height: 28px;
+            }
+        }
+    }
+
+    body:has(#topic-progress-wrapper:not(.docked)) #sdc-chat {
+        bottom: 72px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #sdc-chat .chat-header-icon > .icon {
+        transition: none;
+    }
+}

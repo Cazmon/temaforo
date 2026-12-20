@@ -559,14 +559,29 @@
                 });
             }
 
-            // --- MOVER ICONOS DE DISCOURSE (USER, CHAT, SEARCH) ---
+            // --- MOVER ICONOS DE DISCOURSE (USER, SEARCH) ---
             const panel = document.getElementById('sd-discourse-panel');
+
+            // El chat no va en la barra: es un botón flotante abajo a la derecha (20-dic-2026).
+            // Se mueve el icono de Discourse tal cual, así abre el chat y enseña los mensajes sin leer.
+            // El id empieza por «sdc-» y no por «sd-» para poder ocultarlo con CSS (ver common.scss).
+            const chatNuevo = document.querySelector('.d-header-icons .chat-header-icon, #sd-discourse-panel .chat-header-icon');
+            let flotante = document.getElementById('sdc-chat');
+            if (chatNuevo) {
+                if (!flotante) {
+                    flotante = document.createElement('ul');
+                    flotante.id = 'sdc-chat';
+                    document.body.appendChild(flotante);
+                }
+                flotante.querySelectorAll('li').forEach(li => { if (li !== chatNuevo) li.remove(); });
+                if (chatNuevo.parentElement !== flotante) flotante.appendChild(chatNuevo);
+            }
+
             if (panel) {
                 const userMenu = document.querySelector('li#current-user.header-dropdown-toggle');
-                const chatIcon = document.querySelector('.header-dropdown-toggle.chat-header-icon');
                 const searchIcon = document.querySelector('.header-dropdown-toggle.search-dropdown');
 
-                [searchIcon, chatIcon, userMenu].forEach(icon => {
+                [searchIcon, userMenu].forEach(icon => {
                     if (icon && icon.parentElement !== panel) {
                         // Limpiar estilos nativos que puedan molestar
                         icon.style.display = 'block';
