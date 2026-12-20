@@ -1932,3 +1932,464 @@ html:not(.anon) .latest-topic-list-item:not(.visited) {
         flex: none;
     }
 }
+
+// =====================================================================
+// Perfil de usuario (Cazmon, 20-dic). Siempre expandido (lo hace
+// javascripts/discourse/api-initializers/perfil-expandido.js), con banner arriba: la imagen
+// del usuario o, si no tiene, el arte de la network. El avatar va montado sobre el banner,
+// los datos en fichas y las pestañas en botones.
+// Aquí no van las tarjetas de cristal genéricas de .primary y .post-list.user-stream:
+// hacían que la cabecera se saliera por la derecha y ponían cajas dentro de cajas.
+// =====================================================================
+.user-main {
+    .details .primary,
+    .post-list.user-stream {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        background: none !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        animation: none !important;
+
+        &::before {
+            content: none !important;
+        }
+    }
+
+    > .about {
+        position: relative;
+        margin-bottom: 20px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 22px;
+        overflow: hidden;
+        background: linear-gradient(180deg, #1A1D7E 0%, #0D0F42 100%) !important;
+        box-shadow: 0 18px 44px rgba(5, 4, 30, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    // Banner: el del usuario, o el de la network si no ha puesto ninguno
+    > .about .user-profile-image {
+        position: relative;
+        height: 240px !important;
+        background-size: cover !important;
+        background-position: center !important;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(26, 29, 126, 0) 45%, rgba(26, 29, 126, 0.96) 100%);
+        }
+    }
+
+    > .about.no-background:not(.collapsed-info)::before {
+        content: "";
+        display: block;
+        height: 240px;
+        background:
+            linear-gradient(180deg, rgba(26, 29, 126, 0.25) 0%, rgba(26, 29, 126, 0) 40%, rgba(26, 29, 126, 0.96) 100%),
+            url($perfil-fondo) center / cover no-repeat;
+    }
+
+    // Avisos solo para el staff («2 publicaciones eliminadas»…): fichas encima del banner
+    > .about .staff-counters {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: none !important;
+        color: #fff !important;
+
+        > div {
+            margin: 0 !important;
+            padding: 6px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
+            background: rgba(13, 15, 66, 0.82);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+            font-size: 13px;
+        }
+
+        a {
+            color: #fff !important;
+        }
+    }
+
+    > .about .details {
+        position: relative;
+        z-index: 1;
+        padding: 0 !important;
+        background: transparent !important;
+    }
+
+    > .about .details .primary {
+        display: flex !important;
+        align-items: flex-end;
+        gap: 24px;
+        padding: 0 32px 22px !important;
+    }
+
+    > .about:not(.collapsed-info) .user-profile-avatar {
+        flex: none;
+        margin: -64px 0 0 !important;
+
+        img.avatar {
+            width: 144px;
+            height: 144px;
+            border: 4px solid #FAC50A;
+            border-radius: 50%;
+            background: #0D0F42;
+            box-shadow: 0 0 0 6px #1A1D7E, 0 16px 36px rgba(0, 0, 0, 0.55);
+        }
+    }
+
+    > .about .primary-textual {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding-bottom: 6px !important;
+        color: rgba(255, 255, 255, 0.85);
+
+        a {
+            color: #B9AFFF;
+        }
+    }
+
+    > .about .user-profile-names__primary {
+        color: #fff !important;
+        font-size: 34px !important;
+        font-weight: 800 !important;
+        line-height: 1.15;
+        text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+        overflow-wrap: anywhere;
+    }
+
+    > .about .user-profile-names__secondary,
+    > .about .user-profile-names__title,
+    > .about .location-and-website {
+        color: rgba(255, 255, 255, 0.72) !important;
+    }
+
+    > .about .bio {
+        max-width: 70ch;
+        color: rgba(255, 255, 255, 0.86);
+    }
+
+    // Botones del perfil (Mensaje, Administrador, Notas…). El de expandir/contraer sobra.
+    > .about .controls {
+        flex: none;
+        align-self: center;
+        margin: 0 0 0 auto !important;
+
+        ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+            margin: 0 !important;
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            margin: 0 !important;
+        }
+
+        li:has(> [aria-controls="collapsed-info-panel"]),
+        [aria-controls="collapsed-info-panel"] {
+            display: none !important;
+        }
+
+        .btn {
+            margin: 0 !important;
+            padding: 9px 14px !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            border-radius: 12px !important;
+            background: rgba(255, 255, 255, 0.07) !important;
+            box-shadow: none !important;
+            color: #fff !important;
+            font-size: 13px !important;
+
+            .d-icon {
+                color: #FAC50A !important;
+            }
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.14) !important;
+            }
+        }
+
+        .btn-primary {
+            border: 0 !important;
+            background: linear-gradient(90deg, #FAC50A, #E1B109) !important;
+            box-shadow: 0 3px 0 #B33819 !important;
+            color: #2A1606 !important;
+
+            .d-icon {
+                color: #2A1606 !important;
+            }
+        }
+    }
+
+    // Creado el, Última publicación, Visitas…: en fichas
+    > .about .secondary {
+        margin: 0 !important;
+        padding: 16px 32px 24px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(5, 4, 30, 0.25) !important;
+
+        dl {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 !important;
+        }
+
+        dl > div {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            max-width: 100%;
+            margin: 0 !important;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            box-sizing: border-box;
+        }
+
+        dt {
+            margin: 0 !important;
+            color: rgba(255, 255, 255, 0.6) !important;
+            font-size: 12px !important;
+            font-weight: 600;
+        }
+
+        dd {
+            margin: 0 !important;
+            color: #fff !important;
+            font-size: 15px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+
+            a {
+                color: #fff !important;
+            }
+        }
+    }
+
+    // Pestañas: Resumen, Actividad, Medallas…
+    .user-navigation-primary {
+        margin: 0 0 14px !important;
+
+        .nav-pills {
+            gap: 6px;
+            margin: 0 !important;
+            padding: 6px !important;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .nav-pills > li {
+            margin: 0 !important;
+        }
+
+        .nav-pills > li > a {
+            justify-content: center;
+            width: 100%;
+            padding: 10px 14px !important;
+            border: 0 !important;
+            border-radius: 12px !important;
+            background: transparent !important;
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 700;
+
+            &::after {
+                display: none !important;
+            }
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.08) !important;
+                color: #fff !important;
+            }
+
+            &.active {
+                background: linear-gradient(90deg, #FAC50A, #E1B109) !important;
+                box-shadow: 0 3px 0 #B33819;
+                color: #2A1606 !important;
+
+                .d-icon {
+                    color: #2A1606 !important;
+                }
+            }
+        }
+    }
+
+    // Subpestañas: Todos, Temas, Respuestas…
+    .user-navigation-secondary {
+        margin-bottom: 16px !important;
+
+        .nav-pills {
+            gap: 6px;
+        }
+
+        .nav-pills > li {
+            margin: 0 !important;
+        }
+
+        .nav-pills > li > a {
+            padding: 7px 14px !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-radius: 999px !important;
+            background: rgba(255, 255, 255, 0.04) !important;
+            color: rgba(255, 255, 255, 0.8) !important;
+
+            &::after {
+                display: none !important;
+            }
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.09) !important;
+                color: #fff !important;
+            }
+
+            &.active {
+                border-color: rgba(124, 109, 245, 0.75) !important;
+                background: rgba(124, 109, 245, 0.3) !important;
+                color: #fff !important;
+            }
+        }
+    }
+
+    .user-content {
+        padding: 0 !important;
+        background: transparent !important;
+    }
+
+    // Actividad: cada publicación en su tarjeta
+    .user-stream-item {
+        margin-bottom: 12px !important;
+        padding: 18px 20px !important;
+        border: 1px solid rgba(255, 255, 255, 0.07) !important;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.03) !important;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+
+        &:hover {
+            border-color: rgba(124, 109, 245, 0.45) !important;
+            background: rgba(255, 255, 255, 0.05) !important;
+        }
+
+        .excerpt,
+        .cooked {
+            color: rgba(255, 255, 255, 0.88);
+        }
+    }
+
+    // Resumen: estadísticas en fichas y cada bloque en su tarjeta
+    .stats-section ul {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .stats-section li {
+        margin: 0 !important;
+        list-style: none;
+    }
+
+    .user-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        height: 100%;
+        padding: 14px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.04);
+        box-sizing: border-box;
+
+        .value,
+        .number {
+            color: #FAC50A !important;
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .label {
+            color: rgba(255, 255, 255, 0.7) !important;
+            font-size: 13px;
+        }
+    }
+
+    .top-sub-section {
+        margin-bottom: 16px !important;
+        padding: 18px 20px !important;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.03);
+        box-sizing: border-box;
+    }
+
+    .stats-title,
+    .top-sub-section h3 {
+        color: #fff !important;
+        font-weight: 800;
+    }
+}
+
+@media (min-width: 768px) {
+    .user-main .top-sub-section.pull-left,
+    .user-main .top-sub-section.pull-right {
+        width: calc(50% - 8px) !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .user-main > .about .user-profile-image,
+    .user-main > .about.no-background:not(.collapsed-info)::before {
+        height: 150px !important;
+    }
+
+    .user-main > .about .details .primary {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 0 16px 18px !important;
+        text-align: center;
+    }
+
+    .user-main > .about:not(.collapsed-info) .user-profile-avatar {
+        margin-top: -52px !important;
+
+        img.avatar {
+            width: 104px;
+            height: 104px;
+        }
+    }
+
+    .user-main > .about .controls {
+        align-self: stretch;
+        margin: 0 !important;
+
+        ul {
+            justify-content: center;
+        }
+    }
+
+    .user-main > .about .secondary {
+        padding: 14px 16px 18px !important;
+    }
+}
