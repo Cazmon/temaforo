@@ -1283,6 +1283,11 @@ $sd-tinta: #E9EAFB;
         font-weight: 600;
         color: #fff !important;
     }
+
+    // Discourse pone una coma entre etiquetas; con las pastillas sobra
+    .discourse-tag::after {
+        content: none !important;
+    }
 }
 
 // --- Cada post, un bloque ---
