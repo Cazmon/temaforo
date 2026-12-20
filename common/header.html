@@ -488,8 +488,47 @@
         }
         window.addEventListener('resize', ajustarBarra);
 
+        // Mueve el buscador y el avatar a la barra, y el chat al botón flotante. Va antes de la
+        // comprobación del «hash» de sync(): ese solo mira la cabecera de la marca, y si Discourse
+        // vuelve a pintar un icono más tarde se quedaba escondido en su cabecera oculta.
+        function moverIconos() {
+            // --- MOVER ICONOS DE DISCOURSE (USER, SEARCH) ---
+            const panel = document.getElementById('sd-discourse-panel');
+
+            // El chat no va en la barra: es un botón flotante abajo a la derecha (20-dic-2026).
+            // Se mueve el icono de Discourse tal cual, así abre el chat y enseña los mensajes sin leer.
+            // El id empieza por «sdc-» y no por «sd-» para poder ocultarlo con CSS (ver common.scss).
+            const chatNuevo = document.querySelector('.d-header-icons .chat-header-icon, #sd-discourse-panel .chat-header-icon');
+            let flotante = document.getElementById('sdc-chat');
+            if (chatNuevo) {
+                if (!flotante) {
+                    flotante = document.createElement('ul');
+                    flotante.id = 'sdc-chat';
+                    document.body.appendChild(flotante);
+                }
+                flotante.querySelectorAll('li').forEach(li => { if (li !== chatNuevo) li.remove(); });
+                if (chatNuevo.parentElement !== flotante) flotante.appendChild(chatNuevo);
+            }
+
+            if (panel) {
+                const userMenu = document.querySelector('li#current-user.header-dropdown-toggle');
+                const searchIcon = document.querySelector('.header-dropdown-toggle.search-dropdown');
+
+                [searchIcon, userMenu].forEach(icon => {
+                    if (icon && icon.parentElement !== panel) {
+                        // Limpiar estilos nativos que puedan molestar
+                        icon.style.display = 'block';
+                        icon.style.visibility = 'visible';
+                        icon.style.listStyle = 'none';
+                        panel.appendChild(icon);
+                    }
+                });
+            }
+        }
+
         function sync() {
             ajustarBarra();
+            moverIconos();
             ensureFooterBanner();
             // Solo el logo grande (el de letras). Al bajar dentro de un tema Discourse lo cambia por el
             // pequeño cuadrado (.logo-small); ese no se copia, o el navbar y el pie se quedaban con el cuadrado.
@@ -559,38 +598,6 @@
                 });
             }
 
-            // --- MOVER ICONOS DE DISCOURSE (USER, SEARCH) ---
-            const panel = document.getElementById('sd-discourse-panel');
-
-            // El chat no va en la barra: es un botón flotante abajo a la derecha (20-dic-2026).
-            // Se mueve el icono de Discourse tal cual, así abre el chat y enseña los mensajes sin leer.
-            // El id empieza por «sdc-» y no por «sd-» para poder ocultarlo con CSS (ver common.scss).
-            const chatNuevo = document.querySelector('.d-header-icons .chat-header-icon, #sd-discourse-panel .chat-header-icon');
-            let flotante = document.getElementById('sdc-chat');
-            if (chatNuevo) {
-                if (!flotante) {
-                    flotante = document.createElement('ul');
-                    flotante.id = 'sdc-chat';
-                    document.body.appendChild(flotante);
-                }
-                flotante.querySelectorAll('li').forEach(li => { if (li !== chatNuevo) li.remove(); });
-                if (chatNuevo.parentElement !== flotante) flotante.appendChild(chatNuevo);
-            }
-
-            if (panel) {
-                const userMenu = document.querySelector('li#current-user.header-dropdown-toggle');
-                const searchIcon = document.querySelector('.header-dropdown-toggle.search-dropdown');
-
-                [searchIcon, userMenu].forEach(icon => {
-                    if (icon && icon.parentElement !== panel) {
-                        // Limpiar estilos nativos que puedan molestar
-                        icon.style.display = 'block';
-                        icon.style.visibility = 'visible';
-                        icon.style.listStyle = 'none';
-                        panel.appendChild(icon);
-                    }
-                });
-            }
         }
         const obs = new MutationObserver(sync);
         obs.observe(document.body, { childList: true, subtree: true });
