@@ -2031,6 +2031,14 @@ html:not(.anon) .latest-topic-list-item:not(.visited) {
         background: transparent !important;
     }
 
+    > .about .details .primary,
+    > .about .secondary,
+    .user-navigation .nav-pills {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
     > .about .details .primary {
         display: flex !important;
         align-items: flex-end;
