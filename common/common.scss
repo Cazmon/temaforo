@@ -2462,6 +2462,11 @@ html.admin-area {
         padding: 1rem 0.75rem !important;
     }
 
+    // El panel del menú del admin: el mismo azul que su caja (Discourse le pone un gris lila)
+    .sidebar-wrapper .admin-panel {
+        --d-sidebar-admin-background: var(--secondary);
+    }
+
     // Cabecera de cada página del admin: sin caja, como en Discourse
     .d-page-header {
         margin: 0 0 var(--space-4) !important;
