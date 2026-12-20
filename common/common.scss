@@ -161,8 +161,7 @@ body::after {
 body:not(.admin-interface):not(.admin-body) #main-outlet,
 .primary,
 .post-list.user-stream,
-.d-page-header,
-.admin-content {
+.d-page-header {
     margin-top: 150px !important; // Espacio para navbar
     margin-bottom: 50px !important;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent), var(--sd-glass-bg) !important;
@@ -224,97 +223,6 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
         background: rgba(255, 255, 255, 0.05) !important;
         border-radius: 12px;
     }
-}
-
-// --- Sidebar de Administración (/admin) ---
-.admin-controls {
-    background: var(--sd-glass-bg-dark) !important;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--sd-glass-border);
-    border-radius: 24px;
-    padding: 2rem 1.25rem !important; // Igual que el foro
-    margin-top: 20px !important;
-    box-shadow: 10px 0 32px rgba(0, 0, 0, 0.4);
-    height: auto !important;
-    min-height: calc(100vh - 200px);
-    position: sticky;
-    top: 150px;
-    margin-right: 20px;
-
-    .nav-stacked {
-        background: transparent !important;
-
-        li {
-            background: transparent !important;
-            border: none !important;
-
-            a {
-                background: transparent !important;
-                color: rgba(255, 255, 255, 0.7) !important;
-                border-radius: 8px;
-                padding: 10px 15px !important;
-
-                &:hover {
-                    background: rgba(255, 255, 255, 0.05) !important;
-                    color: white !important;
-                }
-
-                &.active {
-                    background: var(--sd-purple-mid) !important;
-                    color: white !important;
-                    box-shadow: 0 0 15px var(--sd-glow-purple);
-                }
-            }
-        }
-    }
-}
-
-// Forzar transparencia absoluta en sub-elementos para evitar "doble caja"
-.admin-controls .nav-stacked,
-.sidebar-sections,
-.admin-panel,
-.sidebar-sections.admin-panel,
-.sidebar-sections.admin-panel .nav-stacked {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-}
-
-
-// Reset de fondos decorativos de admin nativos
-.admin-main,
-.admin-container,
-.admin-contents {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-}
-
-// Eliminar cajas redundantes internas y el contenedor .row
-.admin-main .row,
-.admin-container .row {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-}
-
-// Estilo para las tarjetas interiores reales (sutil para no sobrecargar si están dentro de .admin-contents)
-.admin-report,
-.admin-main-nav,
-.dashboard-stats,
-.admin-box,
-.section-edit {
-    background: rgba(255, 255, 255, 0.03) !important;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 12px;
-    padding: 1rem !important;
-    margin-bottom: 15px !important;
 }
 
 // --- Listas de Temas y Categorías ---
@@ -549,9 +457,7 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
 .primary,
 .post-list.user-stream,
 .d-page-header,
-.admin-content,
-.sidebar-container,
-.admin-controls {
+.sidebar-container {
     box-shadow: var(--sd-glass-shadow) !important;
 }
 
@@ -801,8 +707,7 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
 
     .primary,
     .post-list.user-stream,
-    .d-page-header,
-    .admin-content {
+    .d-page-header {
         padding: 0.75rem !important;
         margin-left: 0 !important;
         margin-right: 0 !important;
@@ -2394,5 +2299,221 @@ html:not(.anon) .latest-topic-list-item:not(.visited) {
 
     .user-main > .about .secondary {
         padding: 14px 16px 18px !important;
+    }
+}
+
+// =====================================================================
+// Administración (/admin), 20-dic-2026.
+// Lo más parecido al Discourse de serie: paneles planos y sólidos, sin
+// cristal, sin el dibujo de fondo y sin mayúsculas en los botones, con
+// el índigo y el dorado de la web. Los grises salen de mezclar el texto
+// (#EEF0FC) con el panel (#12154F), como hace Discourse, para que se lean
+// bien: texto gris 6,7:1, enlaces 7,6:1, texto normal 14,9:1.
+// =====================================================================
+html.admin-area {
+    --primary: #EEF0FC;
+    --secondary: #12154F;
+    --tertiary: #ADA3FF;
+    --quaternary: #FAC50A;
+    --header_background: #161A74;
+    --header_primary: #FFFFFF;
+    --highlight: #FAC50A;
+    --danger: #FF6B6B;
+    --success: #4ADE80;
+    --love: #FF79C6;
+    --primary-very-low: #1F2259;
+    --primary-low: #313467;
+    --primary-low-mid: #8082A6;
+    --primary-medium: #9FA1BE;
+    --primary-high: #C6C9DD;
+    --primary-very-high: #DCDEEE;
+    --primary-50: #1D2058;
+    --primary-100: #282B60;
+    --primary-200: #373A6C;
+    --primary-300: #4D507E;
+    --primary-400: #6A6D94;
+    --primary-500: #898BAC;
+    --primary-600: #A8AAC5;
+    --primary-700: #C2C4D9;
+    --primary-800: #D8DAEB;
+    --primary-900: #E7E9F7;
+    --secondary-low: #C6C9DD;
+    --secondary-medium: #8B8DAE;
+    --secondary-high: #585B86;
+    --secondary-very-high: #24275D;
+    --tertiary-very-low: #252664;
+    --tertiary-low: #3A3A7D;
+    --tertiary-medium: #6763B0;
+    --tertiary-high: #BDB5FF;
+    --tertiary-hover: #C2BAFF;
+    --tertiary-very-high: #E6E3FF;
+    --tertiary-25: #1E205D;
+    --tertiary-50: #252664;
+    --tertiary-100: #2E2F6F;
+    --tertiary-200: #3A3A7D;
+    --tertiary-300: #4A488E;
+    --tertiary-400: #605CA7;
+    --tertiary-500: #7873C3;
+    --tertiary-600: #9189DF;
+    --tertiary-700: #B5ACFF;
+    --tertiary-800: #BFB7FF;
+    --tertiary-900: #CAC3FF;
+    --quaternary-low: #7A6430;
+    --highlight-bg: #373144;
+    --highlight-low: #453C40;
+    --highlight-medium: #6A5835;
+    --highlight-high: #FBD447;
+    --danger-low: #462855;
+    --danger-medium: #C45664;
+    --danger-hover: #FF8989;
+    --success-very-low: #192D55;
+    --success-low: #1F455B;
+    --success-medium: #3CAC74;
+    --success-hover: #6EE599;
+    --love-low: #4D2E6D;
+    --header_primary-low: #505397;
+    --header_primary-low-mid: #8A8CBA;
+    --header_primary-medium: #ADAFCE;
+    --header_primary-high: #D0D1E3;
+    --header_primary-very-high: #ECEDF4;
+    --d-selected: #373779;
+    --d-selected-hover: #444287;
+    --d-hover: #26295F;
+    --blend-primary-secondary-5: #1D2058;
+    --primary-med-or-secondary-med: #8B8DAE;
+    --primary-med-or-secondary-high: #585B86;
+    --primary-high-or-secondary-low: #C6C9DD;
+    --primary-low-mid-or-secondary-high: #585B86;
+    --primary-low-mid-or-secondary-low: #C6C9DD;
+    --primary-or-primary-low-mid: #8082A6;
+    --highlight-low-or-medium: #6A5835;
+    --tertiary-or-tertiary-low: #3A3A7D;
+    --tertiary-low-or-tertiary-high: #BDB5FF;
+    --tertiary-med-or-tertiary: #ADA3FF;
+    --secondary-or-primary: #EEF0FC;
+    --primary-rgb: 238, 240, 252;
+    --secondary-rgb: 18, 21, 79;
+    --tertiary-rgb: 173, 163, 255;
+    --highlight-rgb: 250, 197, 10;
+    --success-rgb: 74, 222, 128;
+    --header_background-rgb: 22, 26, 116;
+    --primary-low-rgb: 49, 52, 103;
+    --primary-very-low-rgb: 31, 34, 89;
+    --primary-high-rgb: 198, 201, 221;
+    --primary-medium-rgb: 159, 161, 190;
+    --primary-low-mid-rgb: 128, 130, 166;
+    --secondary-high-rgb: 88, 91, 134;
+    --secondary-medium-rgb: 139, 141, 174;
+
+    // Botón principal dorado, como TIENDA; el texto oscuro se lee a 10,7:1
+    --d-button-primary-bg-color: #FAC50A;
+    --d-button-primary-bg-color--hover: #FFD43B;
+    --d-button-primary-text-color: #2A1606;
+    --d-button-primary-text-color--hover: #2A1606;
+    --d-button-primary-icon-color: #2A1606;
+    --d-button-primary-icon-color--hover: #2A1606;
+
+    background-color: #0A0C36 !important;
+
+    // Sin el dibujo de fondo ni el degradado: en el admin distraen
+    body {
+        background: transparent !important;
+    }
+
+    body::before,
+    body::after {
+        display: none !important;
+    }
+
+    // El contenido empieza a la altura de la barra lateral
+    #main-outlet {
+        margin-top: 150px !important;
+        padding-top: 0 !important;
+    }
+
+    @media (max-width: 1279.98px) {
+        #main-outlet {
+            margin-top: 130px !important;
+        }
+    }
+
+    // Panel principal: sólido y plano
+    .admin-content {
+        background: var(--secondary) !important;
+        border: 1px solid var(--primary-low) !important;
+        border-radius: 12px !important;
+        box-shadow: none !important;
+        padding: 1.5rem 2rem !important;
+        margin-bottom: 2rem !important;
+    }
+
+    // Barra lateral sólida, sin cristal
+    .sidebar-container {
+        background: var(--secondary) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: 1px solid var(--primary-low) !important;
+        border-radius: 12px !important;
+        box-shadow: none !important;
+        padding: 1rem 0.75rem !important;
+    }
+
+    // Cabecera de cada página del admin: sin caja, como en Discourse
+    .d-page-header {
+        margin: 0 0 var(--space-4) !important;
+        padding: 0 !important;
+        max-width: none !important;
+        background: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        animation: none !important;
+
+        &::before {
+            content: none !important;
+        }
+    }
+
+    // Botones normales de Discourse, sin mayúsculas ni efectos
+    .btn:not(.sd-dynamic-btn) {
+        border-radius: 8px !important;
+        font-weight: 500 !important;
+        text-transform: none !important;
+        letter-spacing: normal !important;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+
+        &:hover {
+            transform: none !important;
+        }
+
+        &.btn-primary {
+            background: var(--d-button-primary-bg-color) !important;
+            color: var(--d-button-primary-text-color) !important;
+            box-shadow: none !important;
+
+            .d-icon {
+                color: var(--d-button-primary-icon-color) !important;
+            }
+
+            &:hover,
+            &:focus-visible {
+                background: var(--d-button-primary-bg-color--hover) !important;
+                box-shadow: none !important;
+            }
+        }
+
+        &.btn-default {
+            background: var(--d-button-default-bg-color) !important;
+            color: var(--d-button-default-text-color) !important;
+            border: var(--d-button-default-border) !important;
+
+            &:hover,
+            &:focus-visible {
+                background: var(--d-button-default-bg-color--hover) !important;
+                color: var(--d-button-default-text-color--hover) !important;
+            }
+        }
     }
 }
