@@ -1221,3 +1221,14 @@ body:not(.admin-interface):not(.admin-body) #main-outlet,
     color: #BFC2EA !important;
     opacity: 1 !important;
 }
+
+// Portada (categorías + recientes): la columna de categorías, un 16 % más ancha
+// hacia la derecha; la de recientes se estrecha lo mismo. El borde izquierdo no se mueve.
+.categories-and-latest {
+    .column.categories {
+        flex: 1.16 1 0 !important;
+    }
+    .column:not(.categories) {
+        flex: 0.84 1 0 !important;
+    }
+}
